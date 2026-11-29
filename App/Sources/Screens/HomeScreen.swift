@@ -20,34 +20,36 @@ struct HomeScreen: View {
             let landscape = proxy.size.width > proxy.size.height
             ZStack {
                 LinearGradient(colors: settings.theme.backdrop, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-                let layout = landscape ? AnyLayout(HStackLayout(spacing: 28)) : AnyLayout(VStackLayout(spacing: 22))
-                layout {
-                    VStack(spacing: 14) {
-                        Text("Backgammon")
-                            .font(.system(size: landscape ? 38 : 46, weight: .bold, design: .serif))
-                            .foregroundStyle(LinearGradient(colors: [.white, settings.theme.accent], startPoint: .top, endPoint: .bottom))
-                            .minimumScaleFactor(0.6)
-                            .lineLimit(1)
+                // Portrait stacks title, board and buttons. Landscape keeps the title across the top and puts the
+                // board and the buttons side by side beneath it, centred on each other.
+                VStack(spacing: landscape ? 10 : 22) {
+                    Text("Backgammon")
+                        .font(.system(size: landscape ? 38 : 46, weight: .bold, design: .serif))
+                        .foregroundStyle(LinearGradient(colors: [.white, settings.theme.accent], startPoint: .top, endPoint: .bottom))
+                        .minimumScaleFactor(0.6)
+                        .lineLimit(1)
+                    let layout = landscape ? AnyLayout(HStackLayout(alignment: .center, spacing: 32)) : AnyLayout(VStackLayout(spacing: 22))
+                    layout {
                         BoardPreview()
                             .aspectRatio(1.3, contentMode: .fit)
-                            .frame(maxHeight: landscape ? proxy.size.height * 0.62 : proxy.size.height * 0.3)
+                            .frame(maxHeight: landscape ? proxy.size.height * 0.66 : proxy.size.height * 0.3)
                             .rotation3DEffect(.degrees(landscape ? 0 : 18), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
-                    }
-                    VStack(spacing: 12) {
-                        if canContinue {
-                            Button("Continue Match", systemImage: "play.fill", action: continueMatch).environment(\.isProminent, true)
+                        VStack(spacing: 12) {
+                            if canContinue {
+                                Button("Continue Match", systemImage: "play.fill", action: continueMatch).environment(\.isProminent, true)
+                            }
+                            Button("New Match", systemImage: "plus") { sheet = .newMatch }.environment(\.isProminent, !canContinue)
+                            HStack(spacing: 12) {
+                                Button("Stats", systemImage: "chart.bar.fill") { sheet = .stats }
+                                Button("Rules", systemImage: "book.fill") { sheet = .rules }
+                            }
+                            Button("Settings", systemImage: "gearshape.fill") { sheet = .settings }
                         }
-                        Button("New Match", systemImage: "plus") { sheet = .newMatch }.environment(\.isProminent, !canContinue)
-                        HStack(spacing: 12) {
-                            Button("Stats", systemImage: "chart.bar.fill") { sheet = .stats }
-                            Button("Rules", systemImage: "book.fill") { sheet = .rules }
-                        }
-                        Button("Settings", systemImage: "gearshape.fill") { sheet = .settings }
+                        .buttonStyle(ControlButtonStyle(accent: settings.theme.accent, wide: true))
+                        .frame(maxWidth: 320)
                     }
-                    .buttonStyle(ControlButtonStyle(accent: settings.theme.accent, wide: true))
-                    .frame(maxWidth: 320)
                 }
-                .padding(24)
+                .padding(landscape ? 12 : 24)
             }
         }
         .preferredColorScheme(.dark)

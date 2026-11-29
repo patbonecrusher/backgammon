@@ -1,6 +1,6 @@
 # Releasing Backgammon
 
-Bundle ID `com.patlaplante.Backgammon`. Personal settings (`TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`) come from
+App Store name *Crawford Backgammon*, bundle ID `com.patlaplante.Backgammon`. Personal settings (`TEAM_ID`, `ASC_KEY_ID`, `ASC_ISSUER_ID`) come from
 `~/.config/mac-app-kit/defaults.env` or `./.release.env` (git-ignored). The API key is read from
 `~/.appstoreconnect/private_keys/AuthKey_<id>.p8`.
 
