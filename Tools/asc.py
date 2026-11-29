@@ -14,6 +14,7 @@ Reads the bundle id from App/project.yml (or ASC_BUNDLE_ID) and the listing text
     Tools/asc.py price                  set the app to free in all territories
     Tools/asc.py review-info            copy contact info into App Review details
     Tools/asc.py submit                 create the review submission and submit it
+    Tools/asc.py testflight EMAIL [NAME] [BUILD]   invite an outside tester to a build (latest if omitted)
     Tools/asc.py all                    metadata + screenshots + build + price + review-info (no submit)
 
 Auth: ASC_KEY_ID / ASC_ISSUER_ID from the environment, ~/.config/mac-app-kit/defaults.env or ./.release.env;
@@ -395,6 +396,57 @@ def cmd_submit(asc):
     print(f"✓ submitted {v['attributes']['versionString']} for review")
 
 
+def cmd_testflight(asc, email=None, first_name="", build_number=None):
+    """Invites someone outside the team to test a build. Apple reviews the first build of a version before the
+    invitation goes out, usually within a day."""
+    if not email:
+        die("usage: Tools/asc.py testflight EMAIL [NAME] [BUILD]")
+    app = find_app(asc)
+    params = {"filter[app]": app["id"], "filter[processingState]": "VALID", "sort": "-uploadedDate", "limit": 10}
+    builds = [b for b in asc.get("/builds", **params)["data"] if not build_number or b["attributes"]["version"] == str(build_number)]
+    if not builds:
+        die("no processed build yet. Try again in a few minutes.")
+    build = builds[0]
+    if build["attributes"].get("usesNonExemptEncryption") is None:
+        asc.patch(f"/builds/{build['id']}", "builds", build["id"], {"usesNonExemptEncryption": False})
+
+    # What Apple's beta reviewer and the testers are told: the App Review contact and the listing text.
+    v = editable_version(asc, app["id"])
+    review = asc.get(f"/appStoreVersions/{v['id']}/appStoreReviewDetail")["data"] or die("run Tools/asc.py review-info first")
+    contact = {k: review["attributes"][k] for k in ("contactFirstName", "contactLastName", "contactPhone", "contactEmail")}
+    asc.patch(f"/betaAppReviewDetails/{app['id']}", "betaAppReviewDetails", app["id"],
+              {**contact, "demoAccountRequired": False, "notes": "No account or login. Tap New Match, then Play."})
+    info = {"feedbackEmail": contact["contactEmail"], "description": LISTING["description"][:4000],
+            "marketingUrl": LISTING["marketingUrl"], "privacyPolicyUrl": PRIVACY_URL}
+    locs = asc.get(f"/apps/{app['id']}/betaAppLocalizations")["data"]
+    if locs:
+        asc.patch(f"/betaAppLocalizations/{locs[0]['id']}", "betaAppLocalizations", locs[0]["id"], info)
+    else:
+        asc.post("/betaAppLocalizations", "betaAppLocalizations", {**info, "locale": "en-US"}, {"app": ref("apps", app["id"])})
+    notes = {"whatsNew": "Play a match against the computer and tell me what feels off."}
+    blocs = asc.get(f"/builds/{build['id']}/betaBuildLocalizations")["data"]
+    if blocs:
+        asc.patch(f"/betaBuildLocalizations/{blocs[0]['id']}", "betaBuildLocalizations", blocs[0]["id"], notes)
+    else:
+        asc.post("/betaBuildLocalizations", "betaBuildLocalizations", {**notes, "locale": "en-US"}, {"build": ref("builds", build["id"])})
+
+    groups = [g for g in asc.get(f"/apps/{app['id']}/betaGroups")["data"] if not g["attributes"]["isInternalGroup"]]
+    group = groups[0] if groups else asc.post("/betaGroups", "betaGroups", {"name": "Friends"}, {"app": ref("apps", app["id"])})
+    asc.call("POST", f"/betaGroups/{group['id']}/relationships/builds", json={"data": [ref("builds", build["id"])]})
+    try:
+        asc.post("/betaTesters", "betaTesters", {"email": email, **({"firstName": first_name} if first_name else {})},
+                 {"betaGroups": [ref("betaGroups", group["id"])]})
+    except RuntimeError as e:
+        if "409" not in str(e):
+            raise
+    try:
+        asc.post("/betaAppReviewSubmissions", "betaAppReviewSubmissions", relationships={"build": ref("builds", build["id"])})
+        state = "sent to Apple's beta review"
+    except RuntimeError as e:
+        state = f"beta review: {e}"
+    print(f"✓ {email} added to '{group['attributes']['name']}' for build {build['attributes']['version']}; {state}")
+
+
 def main():
     args = sys.argv[1:] or ["status"]
     asc = ASC()
@@ -413,6 +465,8 @@ def main():
         cmd_review_info(asc)
     elif cmd == "submit":
         cmd_submit(asc)
+    elif cmd == "testflight":
+        cmd_testflight(asc, *rest)
     elif cmd == "all":
         cmd_metadata(asc)
         cmd_screenshots(asc, [])
