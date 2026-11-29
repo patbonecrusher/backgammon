@@ -44,6 +44,7 @@ final class GameModel {
     private(set) var hitCount = 0
     private(set) var hitLandedCount = 0
     private(set) var bearOffCount = 0
+    private(set) var bearOffLandedCount = 0
 
     private var undoStack: [[Checker]] = []
     private var isAnimating = false
@@ -460,6 +461,11 @@ final class GameModel {
             }
         } else if step.to == Step.off {
             bearOffCount += 1
+            // A second, firmer tap as the checker drops into the tray.
+            Task {
+                try? await Task.sleep(for: .seconds(0.26))
+                bearOffLandedCount += 1
+            }
         } else {
             moveCount += 1
         }

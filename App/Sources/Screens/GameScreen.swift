@@ -26,7 +26,8 @@ struct GameScreen: View {
         .sensoryFeedback(.impact(weight: .light), trigger: model.moveCount) { _, _ in settings.hapticsOn }
         .sensoryFeedback(.impact(flexibility: .rigid, intensity: 1), trigger: model.hitCount) { _, _ in settings.hapticsOn }
         .sensoryFeedback(.impact(weight: .heavy, intensity: 1), trigger: model.hitLandedCount) { _, _ in settings.hapticsOn }
-        .sensoryFeedback(.impact(flexibility: .soft, intensity: 0.7), trigger: model.bearOffCount) { _, _ in settings.hapticsOn }
+        .sensoryFeedback(.impact(weight: .medium, intensity: 1), trigger: model.bearOffCount) { _, _ in settings.hapticsOn }
+        .sensoryFeedback(.impact(flexibility: .solid, intensity: 1), trigger: model.bearOffLandedCount) { _, _ in settings.hapticsOn }
         .sensoryFeedback(.impact(flexibility: .rigid), trigger: model.rollCount) { _, _ in settings.hapticsOn }
         .sensoryFeedback(trigger: model.showingResult) { _, shown in
             guard shown, settings.hapticsOn else { return nil }
