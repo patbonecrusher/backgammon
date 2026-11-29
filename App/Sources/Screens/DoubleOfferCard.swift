@@ -1,0 +1,29 @@
+import SwiftUI
+
+/// Shown when the computer doubles: take the cube and play on for twice the stake, or give up the game.
+struct DoubleOfferCard: View {
+    let model: GameModel
+    @Environment(AppSettings.self) private var settings
+
+    var body: some View {
+        let stake = model.match.cube.value
+        VStack(spacing: 14) {
+            CubeView(value: stake * 2, size: 52)
+            Text("Computer doubles").font(.title3.weight(.bold))
+            Text("Take, and the game is worth \(stake * 2) points with the cube on your side. Drop, and you lose \(stake) \(stake == 1 ? "point" : "points") now.")
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                Button("Drop") { model.answerDouble(take: false) }
+                Button("Take") { model.answerDouble(take: true) }.environment(\.isProminent, true)
+            }
+            .buttonStyle(ControlButtonStyle(accent: settings.theme.accent))
+        }
+        .padding(20)
+        .frame(maxWidth: 320)
+        .background(.regularMaterial, in: .rect(cornerRadius: 22))
+        .shadow(color: .black.opacity(0.5), radius: 20, y: 8)
+    }
+}

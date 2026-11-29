@@ -1,0 +1,14 @@
+{
+  "subtitle": "Match play against a smart bot",
+  "description": "Backgammon the way it is played at the table: matches for points, a doubling cube, and an opponent that gets as tough as you want.\n\nPLAY FOR POINTS\nChoose a match to 1, 3, 5, 7, 9, 11 or 15 points. A gammon counts double and a backgammon triple. The doubling cube is there if you want it, with the Crawford rule, and the computer doubles, takes and drops according to the score.\n\nFIVE LEVELS\nBeginner and Casual make mistakes, so you can learn. Intermediate plays solid positional backgammon. Advanced looks a roll ahead, and Expert two. The opponent is a neural network that learned the game by playing 16 million games against itself.\n\nHONEST DICE\nBoth sides roll from the system's random number generator, and the computer never sees a roll in advance. The Statistics screen shows what the dice have given each side, so you can check.\n\nA BOARD THAT LOOKS THE PART\n• Four board themes and smooth animation\n• Portrait or landscape\n• Tap or drag to move, with legal destinations marked\n• Undo, and a hint when you want one\n• Light or dark checkers, home board on either side\n• Sound and haptics\n\nPICK UP WHERE YOU LEFT OFF\nYour match is saved after every move.\n\nFREE AND PRIVATE\nNo ads, no purchases, no account, no tracking, no network access. The source code is public.",
+  "promotionalText": "Matches for points with a doubling cube, against a neural-network opponent with five levels. Free, with no ads and no account.",
+  "keywords": "backgammon,board game,dice,doubling cube,match,tavla,nardi,strategy,offline,classic",
+  "supportUrl": "https://github.com/patbonecrusher/backgammon/issues",
+  "marketingUrl": "https://patbonecrusher.github.io/backgammon/",
+  "privacyPolicyUrl": "https://patbonecrusher.github.io/backgammon/privacy.html",
+  "primaryCategory": "GAMES",
+  "primarySubcategoryOne": "GAMES_BOARD",
+  "primarySubcategoryTwo": "GAMES_STRATEGY",
+  "copyright": "2026 Patrick Laplante",
+  "reviewNotes": "No account or setup required. Launch the app, tap New Match, choose a level and tap Play. Tap Roll, then tap a checker and one of the highlighted destinations (or drag it), then Done. The app makes no network requests."
+}

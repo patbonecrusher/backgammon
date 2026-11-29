@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backgammon — Match play against a neural-network opponent, for iPhone</title>
+    <meta name="description" content="A native iPhone backgammon game: matches for points, a doubling cube, and a computer opponent with five levels. Free and open source.">
+    <meta property="og:title" content="Backgammon for iPhone">
+    <meta property="og:description" content="Matches for points, a doubling cube, and a computer opponent with five levels. Free and open source.">
+    <meta property="og:image" content="https://patbonecrusher.github.io/backgammon/screenshot-1.png">
+    <link rel="icon" type="image/png" href="icon.png">
+    <style>
+        :root { --bg: #0e1512; --surface: #16211c; --surface-2: #1d2c25; --text: #f1f5f2; --muted: #93a39b; --accent: #e2b45c; --accent-2: #2c8263; --radius: 16px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+        a { color: var(--accent); }
+        .hero { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 5rem 1.5rem 3rem; position: relative; overflow: hidden; }
+        .hero::before { content: ''; position: absolute; top: -45%; left: 50%; transform: translateX(-50%); width: 900px; height: 900px; pointer-events: none; background: radial-gradient(circle, rgba(44,130,99,0.28) 0%, rgba(226,180,92,0.06) 45%, transparent 70%); }
+        .hero-icon { width: 160px; height: 160px; border-radius: 36px; margin-bottom: 2rem; box-shadow: 0 20px 50px rgba(0,0,0,0.5); position: relative; }
+        .hero h1 { font-family: 'New York', Georgia, serif; font-size: clamp(2.6rem, 6vw, 4.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1rem; background: linear-gradient(180deg, var(--text) 20%, var(--accent) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; }
+        .hero p { font-size: clamp(1.1rem, 2.5vw, 1.35rem); color: var(--muted); max-width: 620px; margin-bottom: 2.5rem; position: relative; }
+        .cta { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+        .btn { display: inline-flex; align-items: center; padding: 0.9rem 1.8rem; border-radius: 12px; font-weight: 600; text-decoration: none; color: var(--text); background: var(--surface); border: 1px solid rgba(255,255,255,0.1); transition: all 0.2s ease; }
+        .btn:hover { background: var(--surface-2); border-color: var(--accent); transform: translateY(-2px); }
+        .btn-primary { background: var(--accent); color: #1b1608; border-color: transparent; }
+        .btn-primary:hover { background: #efc777; }
+        .note { margin-top: 1.5rem; color: var(--muted); font-size: 0.9rem; position: relative; }
+        .shots { padding: 1rem 1.5rem 4rem; display: flex; gap: 1.5rem; max-width: 1100px; margin: 0 auto; justify-content: center; flex-wrap: wrap; }
+        .shots img { width: min(300px, 80vw); height: auto; border-radius: 28px; border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+        .card { background: var(--surface); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); padding: 1.5rem; }
+        .card h3 { margin-bottom: 0.4rem; }
+        .card p { color: var(--muted); font-size: 0.95rem; }
+        footer { text-align: center; color: var(--muted); padding: 2rem 1.5rem 3rem; font-size: 0.9rem; border-top: 1px solid rgba(255,255,255,0.06); }
+    </style>
+</head>
+<body>
+<section class="hero">
+    <img class="hero-icon" src="icon.png" alt="Backgammon app icon">
+    <h1>Backgammon</h1>
+    <p>Matches for points, a doubling cube, and an opponent that gets as tough as you want. Native on iPhone, free, and open source.</p>
+    <div class="cta">
+        <a class="btn btn-primary" href="https://github.com/patbonecrusher/backgammon">Source on GitHub</a>
+        <a class="btn" href="privacy.html">Privacy</a>
+    </div>
+    <p class="note">For iPhone, iOS 18 or later. Coming to the App Store.</p>
+</section>
+<section class="shots">
+    <img src="screenshot-1.png" alt="A match in progress on the classic board">
+    <img src="screenshot-2.png" alt="The computer offers the doubling cube">
+    <img src="screenshot-3.png" alt="Choosing a level and match length">
+</section>
+<section class="features">
+    <div class="card"><h3>Play for points</h3><p>Matches to 1, 3, 5, 7, 9, 11 or 15. Gammons count double, backgammons triple, and the Crawford rule applies.</p></div>
+    <div class="card"><h3>Five levels</h3><p>From a beginner that blunders to an expert that looks two rolls ahead and handles the cube by the match score.</p></div>
+    <div class="card"><h3>It taught itself</h3><p>The opponent is a neural network trained from nothing over 16 million games against itself. The trainer is in the repository.</p></div>
+    <div class="card"><h3>Honest dice</h3><p>Both sides roll from the system random number generator. The Statistics screen shows what each side has been given.</p></div>
+    <div class="card"><h3>A board that looks the part</h3><p>Four themes, portrait or landscape, tap or drag to move, undo, hints, sound and haptics.</p></div>
+    <div class="card"><h3>Nothing else</h3><p>No ads, no purchases, no account, no tracking and no network access.</p></div>
+</section>
+<footer>MIT licensed. © 2026 Patrick Laplante. <a href="https://github.com/patbonecrusher/backgammon">GitHub</a> · <a href="privacy.html">Privacy</a></footer>
+</body>
+</html>

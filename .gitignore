@@ -1,0 +1,12 @@
+.build/
+build/
+*.xcodeproj
+.DS_Store
+.swiftpm/
+*.provisionprofile
+*.p12
+*.p8
+*.ipa
+.release.env
+__pycache__/
+App/Local.xcconfig

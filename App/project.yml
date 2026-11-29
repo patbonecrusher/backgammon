@@ -1,0 +1,62 @@
+# The iPhone app. The Xcode project is generated: run ./generate.sh (needs xcodegen).
+name: Backgammon
+options:
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+configFiles:
+  Debug: Local.xcconfig
+  Release: Local.xcconfig
+packages:
+  Backgammon:
+    path: ..
+targets:
+  Backgammon:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Assets.xcassets
+    dependencies:
+      - package: Backgammon
+        product: BackgammonCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.patlaplante.Backgammon
+        PRODUCT_NAME: Backgammon
+        INFOPLIST_FILE: Info.plist
+        CODE_SIGN_STYLE: Automatic
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1"
+        SWIFT_VERSION: "5.0"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+  BackgammonUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: Backgammon
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.patlaplante.Backgammon.UITests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Backgammon
+        SWIFT_VERSION: "5.0"
+schemes:
+  Backgammon:
+    build:
+      targets:
+        Backgammon: all
+        BackgammonUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - BackgammonUITests
+    archive:
+      config: Release
