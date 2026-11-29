@@ -104,6 +104,8 @@ final class GameModel {
     /// Starts or continues the game: the computer plays until it is the player's turn to act.
     func resume() {
         task?.cancel()
+        // A cancelled run never gets to take its own message down ("Computer takes" while the player is already rolling).
+        if message != nil { say(nil) }
         // If the computer was interrupted halfway through a move, put the checkers back where the rules say they are.
         if !isAnimating, checkers.map(\.place).sorted() != Checker.layout(for: board).map(\.place).sorted() {
             checkers = Checker.layout(for: board)

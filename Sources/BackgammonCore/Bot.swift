@@ -29,6 +29,27 @@ public enum Level: Int, Codable, Sendable, CaseIterable, Identifiable {
     var noise: Float { self == .beginner ? 0.22 : self == .casual ? 0.10 : 0 }
     /// How many rolls ahead the best candidates are checked.
     var depth: Int { self == .expert ? 2 : self == .advanced ? 1 : 0 }
+    /// How far short of the point where the opponent should give up this level is willing to double.
+    /// A strong player doubles a little before that point, so as not to lose the chance; weaker players wait
+    /// until they are clearly winning, which is also less tiresome to play against.
+    var doublingWindow: Float {
+        switch self {
+        case .beginner: 0
+        case .casual: 0.02
+        case .intermediate: 0.04
+        case .advanced, .expert: 0.05
+        }
+    }
+    /// The share of games in which this level is willing to double at all. Doubling every time it gets ahead is
+    /// sound play, but it is relentless to play against, so the easier levels leave the cube alone in most games.
+    var cubeUse: Float {
+        switch self {
+        case .beginner: 0.2
+        case .casual: 0.4
+        case .intermediate: 0.7
+        case .advanced, .expert: 1
+        }
+    }
 }
 
 /// The match situation a decision is made in, from the seat of the side deciding.
@@ -37,6 +58,8 @@ public struct MatchContext: Sendable {
     public var cube: Int
     /// True once the Crawford game has started, so later games are post-Crawford.
     public var crawfordStarted: Bool
+    /// The game's `Match.cubeMood`. At 0 every level is willing to double.
+    public var cubeMood: Float = 0
 
     public init(myAway: Int, oppAway: Int, cube: Int, crawfordStarted: Bool) {
         self.myAway = myAway; self.oppAway = oppAway; self.cube = cube; self.crawfordStarted = crawfordStarted
@@ -45,6 +68,7 @@ public struct MatchContext: Sendable {
     public init(_ match: Match, for side: Side) {
         self.init(myAway: match.away(side), oppAway: match.away(side.opponent), cube: match.cube.value,
                   crawfordStarted: match.isCrawford || match.isPostCrawford)
+        cubeMood = match.cubeMood ?? 0
     }
 
     /// Chance of winning the match when I need `mine` more points and the opponent `theirs`.
@@ -158,9 +182,10 @@ public struct Bot: Sendable {
         return total / 36
     }
 
-    /// The position as the side about to roll sees it. The stronger levels average over that side's 21 rolls.
+    /// The position as the side about to roll sees it, averaged over that side's 21 rolls. This is steadier than
+    /// asking the network once, which matters for the cube: one over-optimistic reading there costs a whole game.
     public func evaluate(_ board: Board, onRoll side: Side) -> Evaluation {
-        guard level.depth >= 1, board.winner == nil else { return net.evaluate(board, onRoll: side) }
+        guard board.winner == nil else { return net.evaluate(board, onRoll: side) }
         var total = Evaluation(win: 0, winGammon: 0, winBackgammon: 0, loseGammon: 0, loseBackgammon: 0)
         var sums = [Float](repeating: 0, count: 5)
         for d1 in 1...6 {
@@ -190,12 +215,7 @@ public struct Bot: Sendable {
     /// Whether the side on roll should double, and whether the other side should take if it does.
     /// `context` is from the seat of the side on roll, with the cube at its current value.
     public func cubeAdvice<G: RandomNumberGenerator>(_ board: Board, onRoll side: Side, cubeCentered: Bool, context: MatchContext, using rng: inout G) -> CubeAdvice {
-        var e = evaluate(board, onRoll: side)
-        if level.noise > 0 {
-            // The easy levels misjudge how far ahead the leader is.
-            let shift = level.noise * 0.6 * Float.gaussian(using: &rng)
-            e = Evaluation(win: e.win + shift, winGammon: e.winGammon, winBackgammon: e.winBackgammon, loseGammon: e.loseGammon, loseBackgammon: e.loseBackgammon)
-        }
+        let e = evaluate(board, onRoll: side)
         let cube = context.cube
         let now = context.outcomes(cube: cube), doubled = context.outcomes(cube: cube * 2)
         let noDouble = now.value(e)
@@ -210,16 +230,23 @@ public struct Bot: Sendable {
         // Owning a cube it can still use is worth a little to the taker.
         if context.oppAway > cube * 2 { cashPoint += 0.03 }
         cashPoint = min(max(cashPoint, 0), 1)
-        let take = e.win < cashPoint
+        // The easy levels misjudge how far behind they are when deciding whether to take.
+        let take = e.win + level.noise * 0.5 * Float.gaussian(using: &rng) < cashPoint
+        // The easier levels leave the cube alone altogether in most games.
+        if context.cubeMood >= level.cubeUse { return CubeAdvice(double: false, take: take) }
 
         // After the Crawford game the trailer has nothing to lose by doubling straight away.
         if context.crawfordStarted && context.oppAway == 1 && context.myAway > 1 { return CubeAdvice(double: true, take: take) }
 
+        // The decision to double uses no random error: with a fresh error every turn, a weak level would sooner or
+        // later imagine a big lead and double from nowhere. The network is also a little hopeful about the side on
+        // roll, so its estimate is trimmed first.
+        let win = e.win - 0.02
         var double: Bool
-        if take {
+        if win < cashPoint {
             // Double when a good roll or two would lose the market, and the doubled game is worth more.
-            let window: Float = cubeCentered ? 0.09 : 0.06
-            double = e.win >= cashPoint - window && e.win * whenWin + (1 - e.win) * whenLose > noDouble
+            let window = level.doublingWindow * (cubeCentered ? 1 : 0.7)
+            double = win >= cashPoint - window && win * whenWin + (1 - win) * whenLose > noDouble
         } else {
             // The opponent should pass. Play on only when the gammons make that worth more than cashing.
             double = noDouble <= pass

@@ -20,6 +20,7 @@ struct RootView: View {
                     .transition(.opacity)
             }
         }
+        .modifier(DemoFrame())
         .animation(.smooth(duration: 0.35), value: game.map(ObjectIdentifier.init))
         .onChange(of: settings.soundOn, initial: true) { _, on in sounds.enabled = on }
         .task { openDemoIfAsked() }
@@ -58,5 +59,30 @@ struct RootView: View {
         game = GameModel.restore(from: data, settings: settings, stats: stats, sounds: sounds)
         if defaults.bool(forKey: "demoFrozen") { game?.pace = 0 }
         if defaults.object(forKey: "demoSelect") != nil { game?.selectForDemo(defaults.integer(forKey: "demoSelect")) }
+    }
+}
+
+/// `-demoFrame 466x678` draws the app in a box of that many points, scaled to fit the screen, to preview layouts for
+/// screens this simulator does not have.
+private struct DemoFrame: ViewModifier {
+    private let size: CGSize? = {
+        let parts = (UserDefaults.standard.string(forKey: "demoFrame") ?? "").split(separator: "x").compactMap { Double($0) }
+        return parts.count == 2 ? CGSize(width: parts[0], height: parts[1]) : nil
+    }()
+
+    func body(content: Content) -> some View {
+        if let size {
+            GeometryReader { proxy in
+                let scale = min(proxy.size.width / size.width, proxy.size.height / size.height, 1)
+                content
+                    .frame(width: size.width, height: size.height)
+                    .clipped()
+                    .border(.red)
+                    .scaleEffect(scale)
+                    .frame(width: proxy.size.width, height: proxy.size.height)
+            }
+        } else {
+            content
+        }
     }
 }

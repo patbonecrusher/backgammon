@@ -42,6 +42,9 @@ public struct Match: Codable, Sendable {
     public private(set) var cube = Cube()
     public private(set) var phase = Phase.opening
     public private(set) var results: [GameResult] = []
+    /// A number from 0 to 1 drawn afresh for each game. The easier levels of the bot only reach for the cube in
+    /// games where it is low, so they double in some games and not in others, rather than whenever they are ahead.
+    public private(set) var cubeMood: Float? = .random(in: 0..<1)
 
     public init(length: Int, cubeEnabled: Bool) {
         self.length = max(1, length)
@@ -121,6 +124,7 @@ public struct Match: Codable, Sendable {
         if isCrawford { crawfordDone = true }
         board = .start
         cube = Cube()
+        cubeMood = .random(in: 0..<1)
         phase = .opening
     }
 

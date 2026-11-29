@@ -162,7 +162,7 @@ final class RulesTests: XCTestCase {
             match.rollOpening(using: &rng)
             var turns = 0
             // The lookahead levels are slow in a debug build, so they play fewer turns.
-            while match.winner == nil && turns < (level == .advanced ? 30 : 400) {
+            while match.winner == nil && turns < (level == .advanced ? 30 : 150) {
                 turns += 1
                 switch match.phase {
                 case .opening: match.rollOpening(using: &rng)

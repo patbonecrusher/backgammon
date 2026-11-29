@@ -14,11 +14,18 @@ struct GameScreen: View {
 
     var body: some View {
         GeometryReader { proxy in
-            let landscape = proxy.size.width > proxy.size.height
             ZStack {
                 LinearGradient(colors: settings.theme.backdrop, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
-                if landscape { landscapeLayout(proxy.size) } else { portraitLayout(proxy.size) }
-                overlays
+                if let halves = proxy.foldHalves() {
+                    foldedLayout(boardArea: halves.main, panelArea: halves.side)
+                } else {
+                    switch arrangement(for: proxy.size) {
+                    case .stacked(let board): stackedLayout(board)
+                    case .compact(let board): compactLayout(board)
+                    case .beside(let board): besideLayout(board)
+                    }
+                    overlays
+                }
             }
         }
         .preferredColorScheme(.dark)
@@ -49,10 +56,70 @@ struct GameScreen: View {
 
     // MARK: Layouts
 
-    private func portraitLayout(_ size: CGSize) -> some View {
-        let width = size.width - 16
-        let height = min(width * 1.14, size.height - 230)
-        return VStack(spacing: 10) {
+    /// How the screen is laid out, each with the size the board gets.
+    private enum Arrangement {
+        /// Names and scores above and below the board, on separate rows. For tall screens.
+        case stacked(CGSize)
+        /// The same, squeezed into one row above and one below. For screens that are wide but short,
+        /// such as the outer display of a folding iPhone.
+        case compact(CGSize)
+        /// Names, scores and buttons in columns either side of the board. For wide screens.
+        case beside(CGSize)
+    }
+
+    /// Picks the arrangement that gives the largest checkers in the space available, whatever the device or rotation.
+    private func arrangement(for size: CGSize) -> Arrangement {
+        func checker(_ board: CGSize) -> CGFloat { BoardLayout(size: board, mirrored: false).checker }
+        func boardBetweenRows(taking rows: CGFloat) -> CGSize {
+            let height = max(size.height - rows, 120)
+            // As wide as the screen, but never much flatter than a real board.
+            let width = max(min(size.width - 16, height / 0.78), 120)
+            return CGSize(width: width, height: min(width * 1.14, height))
+        }
+        let stacked = boardBetweenRows(taking: 256), compact = boardBetweenRows(taking: 166)
+        let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250), 120)
+        let beside = CGSize(width: besideWidth, height: besideWidth / 1.3)
+
+        var best = checker(stacked) >= checker(compact) * 0.97 ? Arrangement.stacked(stacked) : .compact(compact)
+        if checker(beside) > max(checker(stacked), checker(compact)) * 1.03 { best = .beside(beside) }
+        return best
+    }
+
+    /// Half open on a folding iPhone: the whole board on one half, everything else on the other.
+    private func foldedLayout(boardArea: CGRect, panelArea: CGRect) -> some View {
+        let height = boardArea.height - 12
+        let width = min(boardArea.width - 16, height / 0.72)
+        return ZStack(alignment: .topLeading) {
+            BoardView(model: model)
+                .frame(width: width, height: min(width * 1.14, height))
+                .frame(width: boardArea.width, height: boardArea.height)
+                .offset(x: boardArea.minX, y: boardArea.minY)
+            ZStack {
+                VStack(spacing: 10) {
+                    HStack(alignment: .center) {
+                        menu
+                        Spacer()
+                        matchLabel
+                        Spacer()
+                        Color.clear.frame(width: 44, height: 44)
+                    }
+                    PlayerBadge(model: model, side: GameModel.computer)
+                    PlayerBadge(model: model, side: GameModel.player)
+                    controls.frame(height: 54)
+                    Spacer(minLength: 0)
+                }
+                .frame(maxWidth: 460)
+                .padding(8)
+                overlays
+            }
+            .frame(width: panelArea.width, height: panelArea.height)
+            .offset(x: panelArea.minX, y: panelArea.minY)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func stackedLayout(_ board: CGSize) -> some View {
+        VStack(spacing: 10) {
             HStack(alignment: .center) {
                 menu
                 Spacer()
@@ -62,33 +129,54 @@ struct GameScreen: View {
             }
             PlayerBadge(model: model, side: GameModel.computer)
             Spacer(minLength: 0)
-            BoardView(model: model).frame(width: width, height: height)
+            BoardView(model: model).frame(width: board.width, height: board.height)
             Spacer(minLength: 0)
             PlayerBadge(model: model, side: GameModel.player)
             controls.frame(height: 54)
         }
+        .frame(maxWidth: max(board.width, 420))
         .padding(.horizontal, 8)
         .padding(.bottom, 6)
     }
 
-    private func landscapeLayout(_ size: CGSize) -> some View {
-        let height = size.height - 8
-        let width = min(height * 1.3, size.width - 250)
-        return HStack(spacing: 12) {
+    private func compactLayout(_ board: CGSize) -> some View {
+        VStack(spacing: 6) {
+            HStack(spacing: 8) {
+                menu
+                PlayerBadge(model: model, side: GameModel.computer)
+            }
+            matchLabel.font(.caption)
+            Spacer(minLength: 0)
+            BoardView(model: model).frame(width: board.width, height: board.height)
+            Spacer(minLength: 0)
+            HStack(spacing: 8) {
+                PlayerBadge(model: model, side: GameModel.player)
+                // The buttons keep their side-by-side width; the badge takes what is left.
+                controls.layoutPriority(1)
+            }
+            .frame(height: 54)
+        }
+        .frame(maxWidth: max(board.width, 420))
+        .padding(.horizontal, 8)
+        .padding(.bottom, 4)
+    }
+
+    private func besideLayout(_ board: CGSize) -> some View {
+        HStack(spacing: 12) {
             VStack(spacing: 10) {
                 HStack { menu; Spacer() }
                 PlayerBadge(model: model, side: GameModel.computer, stacked: true)
                 Spacer(minLength: 0)
                 matchLabel
             }
-            .frame(maxWidth: .infinity)
-            BoardView(model: model).frame(width: width, height: width / 1.3)
+            .frame(maxWidth: 180)
+            BoardView(model: model).frame(width: board.width, height: board.height)
             VStack(spacing: 10) {
                 Spacer(minLength: 0)
                 controls
                 PlayerBadge(model: model, side: GameModel.player, stacked: true)
             }
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: 180)
         }
         .padding(.vertical, 4)
     }
