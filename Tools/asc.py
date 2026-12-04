@@ -9,7 +9,7 @@ Reads the bundle id from App/project.yml (or ASC_BUNDLE_ID) and the listing text
 
     Tools/asc.py status                 show app, version, builds, what's filled in
     Tools/asc.py metadata               description, keywords, URLs, category, age rating
-    Tools/asc.py screenshots [files…]   replace the 6.9-inch iPhone screenshot set (default: Marketing/screenshot-*.png)
+    Tools/asc.py screenshots [--duo] [files…]   replace the 6.9-inch (or iPhone Duo) screenshot set (default: Marketing/screenshot-*.png, duo-*.png)
     Tools/asc.py build [1.0] [7]        attach a processed build to the version (latest if omitted)
     Tools/asc.py price                  set the app to free in all territories
     Tools/asc.py review-info            copy contact info into App Review details
@@ -252,17 +252,21 @@ def cmd_metadata(asc):
 
 
 def cmd_screenshots(asc, files):
-    files = [Path(f) for f in files] or sorted(ROOT.glob("Marketing/screenshot-*.png"))
+    # `--duo` fills the iPhone Duo slot from Marketing/duo-*.png instead of the 6.9-inch one.
+    duo = "--duo" in files
+    files = [f for f in files if f != "--duo"]
+    display = "APP_IPHONE_DUO" if duo else "APP_IPHONE_67"
+    files = [Path(f) for f in files] or sorted(ROOT.glob(f"Marketing/{'duo' if duo else 'screenshot'}-*.png"))
     app = find_app(asc)
     v = editable_version(asc, app["id"])
     loc = en_localization(asc, v["id"])
     sets = asc.get(f"/appStoreVersionLocalizations/{loc['id']}/appScreenshotSets")["data"]
-    sset = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == "APP_IPHONE_67"), None)
+    sset = next((s for s in sets if s["attributes"]["screenshotDisplayType"] == display), None)
     if sset:
         for old in asc.get(f"/appScreenshotSets/{sset['id']}/appScreenshots")["data"]:
             asc.call("DELETE", f"/appScreenshots/{old['id']}")
     else:
-        sset = asc.post("/appScreenshotSets", "appScreenshotSets", {"screenshotDisplayType": "APP_IPHONE_67"},
+        sset = asc.post("/appScreenshotSets", "appScreenshotSets", {"screenshotDisplayType": display},
                         {"appStoreVersionLocalization": ref("appStoreVersionLocalizations", loc["id"])})
     for f in files:
         data = f.read_bytes()
