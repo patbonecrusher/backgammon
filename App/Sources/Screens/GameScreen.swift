@@ -100,7 +100,7 @@ struct GameScreen: View {
                         Spacer()
                         matchLabel
                         Spacer()
-                        Color.clear.frame(width: 44, height: 44)
+                        hintButton
                     }
                     PlayerBadge(model: model, side: GameModel.computer)
                     PlayerBadge(model: model, side: GameModel.player)
@@ -124,7 +124,7 @@ struct GameScreen: View {
                 Spacer()
                 matchLabel
                 Spacer()
-                Color.clear.frame(width: 44 * k, height: 44 * k)
+                hintButton
             }
             PlayerBadge(model: model, side: GameModel.computer)
             Spacer(minLength: 0)
@@ -143,6 +143,7 @@ struct GameScreen: View {
             HStack(spacing: 8) {
                 menu
                 PlayerBadge(model: model, side: GameModel.computer)
+                hintButton
             }
             matchLabel.font(.caption)
             Spacer(minLength: 0)
@@ -163,7 +164,7 @@ struct GameScreen: View {
     private func besideLayout(_ board: CGSize, _ k: CGFloat) -> some View {
         HStack(spacing: 12) {
             VStack(spacing: 10) {
-                HStack { menu; Spacer() }
+                HStack { menu; Spacer(); hintButton }
                 PlayerBadge(model: model, side: GameModel.computer, stacked: true)
                 Spacer(minLength: 0)
                 matchLabel
@@ -195,13 +196,12 @@ struct GameScreen: View {
 
     private var menu: some View {
         Menu {
-            Button("Hint", systemImage: "lightbulb", action: model.showHint).disabled(!model.canHint)
             Button("Resign Game", systemImage: "flag") { confirmingResign = true }.disabled(!model.canResign)
             Button("Settings", systemImage: "gearshape") { showingSettings = true }
             Divider()
             Button("Main Menu", systemImage: "house", action: leave)
         } label: {
-            Image(systemName: "ellipsis.circle.fill")
+            Image(systemName: "line.3.horizontal.circle.fill")
                 .font(.title)
                 .symbolRenderingMode(.hierarchical)
                 .frame(minWidth: 44, minHeight: 44)
@@ -211,6 +211,19 @@ struct GameScreen: View {
         .confirmationDialog(resignTitle, isPresented: $confirmingResign, titleVisibility: .visible) {
             Button("Resign", role: .destructive, action: model.resign)
         }
+    }
+
+    /// Suggests a play. Out in the open rather than in the menu, since it is the one thing asked for mid-turn.
+    private var hintButton: some View {
+        Button(action: model.showHint) {
+            Image(systemName: "lightbulb.circle.fill")
+                .font(.title)
+                .symbolRenderingMode(.hierarchical)
+                .frame(minWidth: 44, minHeight: 44)
+        }
+        .disabled(!model.canHint)
+        .opacity(model.canHint ? 1 : 0.35)
+        .accessibilityLabel("Hint")
     }
 
     /// The buttons for whatever the player can do right now.
