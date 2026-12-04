@@ -4,11 +4,12 @@ import SwiftUI
 struct DoubleOfferCard: View {
     let model: GameModel
     @Environment(AppSettings.self) private var settings
+    @Environment(\.chromeScale) private var k
 
     var body: some View {
         let stake = model.match.cube.value
         VStack(spacing: 14) {
-            CubeView(value: stake * 2, size: 52)
+            CubeView(value: stake * 2, size: 52 * k)
             Text("Computer doubles").font(.title3.weight(.bold))
             Text("Take, and the game is worth \(stake * 2) points with the cube on your side. Drop, and you lose \(stake) \(stake == 1 ? "point" : "points") now.")
                 .font(.subheadline)
@@ -21,8 +22,8 @@ struct DoubleOfferCard: View {
             }
             .buttonStyle(ControlButtonStyle(accent: settings.theme.accent))
         }
-        .padding(20)
-        .frame(maxWidth: 320)
+        .padding(20 * k)
+        .frame(maxWidth: 320 * k)
         .background(.regularMaterial, in: .rect(cornerRadius: 22))
         .shadow(color: .black.opacity(0.5), radius: 20, y: 8)
     }

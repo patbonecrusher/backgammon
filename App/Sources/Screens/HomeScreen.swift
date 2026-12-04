@@ -19,6 +19,7 @@ struct HomeScreen: View {
         GeometryReader { proxy in
             // Side by side whenever the space is wider than tall and wide enough for both; otherwise stacked.
             let landscape = proxy.size.width > proxy.size.height && proxy.size.width >= 560
+            let k = ChromeScale.factor(for: proxy.size)
             ZStack {
                 LinearGradient(colors: settings.theme.backdrop, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                 if let halves = proxy.foldHalves() {
@@ -31,7 +32,7 @@ struct HomeScreen: View {
                         .padding(16)
                         .frame(width: halves.main.width, height: halves.main.height)
                         .offset(x: halves.main.minX, y: halves.main.minY)
-                        buttons
+                        buttons(k)
                             .padding(16)
                             .frame(width: halves.side.width, height: halves.side.height)
                             .offset(x: halves.side.minX, y: halves.side.minY)
@@ -40,23 +41,24 @@ struct HomeScreen: View {
                 } else {
                     // Portrait stacks title, board and buttons. Landscape keeps the title across the top and puts the
                     // board and the buttons side by side beneath it, centred on each other.
-                    VStack(spacing: landscape ? 10 : 22) {
-                        title(size: landscape ? 38 : 46)
-                        let layout = landscape ? AnyLayout(HStackLayout(alignment: .center, spacing: 32)) : AnyLayout(VStackLayout(spacing: 22))
+                    VStack(spacing: (landscape ? 10 : 22) * k) {
+                        title(size: (landscape ? 38 : 46) * k * k)
+                        let layout = landscape ? AnyLayout(HStackLayout(alignment: .center, spacing: 32 * k)) : AnyLayout(VStackLayout(spacing: 22 * k))
                         layout {
                             BoardPreview()
                                 .aspectRatio(1.3, contentMode: .fit)
                                 // Bigger on big screens, but never so big that it crowds the buttons.
-                                .frame(maxWidth: 620, maxHeight: landscape ? proxy.size.height * 0.66 : proxy.size.height * 0.42)
+                                .frame(maxWidth: 620 * k, maxHeight: landscape ? proxy.size.height * 0.66 : proxy.size.height * 0.42)
                                 .rotation3DEffect(.degrees(landscape ? 0 : 18), axis: (x: 1, y: 0, z: 0), perspective: 0.5)
                                 // On a short screen the picture gives way so the buttons always fit.
                                 .layoutPriority(-1)
-                            buttons
+                            buttons(k)
                         }
                     }
                     .padding(landscape ? 12 : 24)
                 }
             }
+            .modifier(ChromeScale(factor: k))
         }
         .preferredColorScheme(.dark)
         .tint(settings.theme.accent)
@@ -78,7 +80,7 @@ struct HomeScreen: View {
             .lineLimit(1)
     }
 
-    private var buttons: some View {
+    private func buttons(_ k: CGFloat) -> some View {
         VStack(spacing: 12) {
             if canContinue {
                 Button("Continue Match", systemImage: "play.fill", action: continueMatch).environment(\.isProminent, true)
@@ -91,7 +93,7 @@ struct HomeScreen: View {
             Button("Settings", systemImage: "gearshape.fill") { sheet = .settings }
         }
         .buttonStyle(ControlButtonStyle(accent: settings.theme.accent, wide: true))
-        .frame(maxWidth: 340)
+        .frame(maxWidth: 340 * k)
     }
 }
 

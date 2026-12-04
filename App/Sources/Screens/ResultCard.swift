@@ -9,6 +9,7 @@ struct ResultCard: View {
     let rematch: () -> Void
 
     @Environment(AppSettings.self) private var settings
+    @Environment(\.chromeScale) private var k
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     private var playerWon: Bool { result.winner == GameModel.player }
@@ -37,7 +38,7 @@ struct ResultCard: View {
             if matchOver && playerWon && !reduceMotion { ConfettiView(colors: [settings.theme.accent, settings.theme.pointA, settings.theme.pointB, .white]) }
             VStack(spacing: 14) {
                 Image(systemName: matchOver ? (playerWon ? "trophy.fill" : "flag.checkered") : (playerWon ? "star.fill" : "circle.slash"))
-                    .font(.system(size: 40))
+                    .font(.system(size: 40 * k))
                     .foregroundStyle(playerWon ? settings.theme.accent : .secondary)
                     .accessibilityHidden(true)
                 Text(headline).font(.title2.weight(.bold)).multilineTextAlignment(.center)
@@ -61,8 +62,8 @@ struct ResultCard: View {
                 .buttonStyle(ControlButtonStyle(accent: settings.theme.accent))
                 .padding(.top, 4)
             }
-            .padding(22)
-            .frame(maxWidth: 330)
+            .padding(22 * k)
+            .frame(maxWidth: 330 * k)
             .background(.regularMaterial, in: .rect(cornerRadius: 24))
             .shadow(color: .black.opacity(0.5), radius: 24, y: 10)
             .padding()
@@ -71,7 +72,7 @@ struct ResultCard: View {
 
     private func score(_ name: String, _ value: Int) -> some View {
         VStack(spacing: 0) {
-            Text("\(value)").font(.system(size: 40, weight: .bold, design: .rounded).monospacedDigit())
+            Text("\(value)").font(.system(size: 40 * k, weight: .bold, design: .rounded).monospacedDigit())
             Text(name).font(.caption).foregroundStyle(.secondary)
         }
         .accessibilityElement(children: .combine)

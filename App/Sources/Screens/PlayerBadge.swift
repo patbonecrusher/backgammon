@@ -9,6 +9,7 @@ struct PlayerBadge: View {
     var stacked = false
 
     @Environment(AppSettings.self) private var settings
+    @Environment(\.chromeScale) private var k
 
     private var isPlayer: Bool { side == GameModel.player }
     private var isActive: Bool {
@@ -23,7 +24,7 @@ struct PlayerBadge: View {
         let layout = stacked ? AnyLayout(VStackLayout(spacing: 6)) : AnyLayout(HStackLayout(spacing: 12))
         layout {
             HStack(spacing: 8) {
-                CheckerView(colors: isPlayer != settings.playDark ? settings.theme.light : settings.theme.dark, size: CGSize(width: 22, height: 22))
+                CheckerView(colors: isPlayer != settings.playDark ? settings.theme.light : settings.theme.dark, size: CGSize(width: 22 * k, height: 22 * k))
                 VStack(alignment: .leading, spacing: 0) {
                     Text(isPlayer ? "You" : "Computer").font(.subheadline.weight(.semibold)).lineLimit(1).fixedSize()
                     if !isPlayer { Text(model.level.name).font(.caption2).foregroundStyle(.secondary).lineLimit(1).fixedSize() }
@@ -40,12 +41,12 @@ struct PlayerBadge: View {
             Text("\(model.match.score(side))")
                 .font(.title2.weight(.bold).monospacedDigit())
                 .contentTransition(.numericText())
-                .frame(minWidth: 36, minHeight: 32)
+                .frame(minWidth: 36 * k, minHeight: 32 * k)
                 .background(.white.opacity(0.12), in: .rect(cornerRadius: 8))
                 .accessibilityLabel("\(model.match.score(side)) points")
         }
-        .padding(.horizontal, stacked ? 8 : 12)
-        .padding(.vertical, 7)
+        .padding(.horizontal, (stacked ? 8 : 12) * k)
+        .padding(.vertical, 7 * k)
         .background(.white.opacity(isActive ? 0.13 : 0.05), in: .rect(cornerRadius: 14))
         .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(settings.theme.accent.opacity(isActive ? 0.9 : 0), lineWidth: 1.5) }
         .animation(.smooth(duration: 0.25), value: isActive)

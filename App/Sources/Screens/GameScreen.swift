@@ -14,19 +14,21 @@ struct GameScreen: View {
 
     var body: some View {
         GeometryReader { proxy in
+            let k = ChromeScale.factor(for: proxy.size)
             ZStack {
                 LinearGradient(colors: settings.theme.backdrop, startPoint: .top, endPoint: .bottom).ignoresSafeArea()
                 if let halves = proxy.foldHalves() {
                     foldedLayout(boardArea: halves.main, panelArea: halves.side)
                 } else {
-                    switch arrangement(for: proxy.size) {
-                    case .stacked(let board): stackedLayout(board)
-                    case .compact(let board): compactLayout(board)
-                    case .beside(let board): besideLayout(board)
+                    switch arrangement(for: proxy.size, k) {
+                    case .stacked(let board): stackedLayout(board, k)
+                    case .compact(let board): compactLayout(board, k)
+                    case .beside(let board): besideLayout(board, k)
                     }
                     overlays
                 }
             }
+            .modifier(ChromeScale(factor: k))
         }
         .preferredColorScheme(.dark)
         .tint(settings.theme.accent)
@@ -43,9 +45,6 @@ struct GameScreen: View {
         .onChange(of: scenePhase) { _, phase in if phase != .active { model.stop() } else { model.resume() } }
         .onAppear { model.resume() }
         .onDisappear { model.stop() }
-        .confirmationDialog(resignTitle, isPresented: $confirmingResign, titleVisibility: .visible) {
-            Button("Resign", role: .destructive, action: model.resign)
-        }
         .sheet(isPresented: $showingSettings) { SettingsScreen() }
     }
 
@@ -68,7 +67,7 @@ struct GameScreen: View {
     }
 
     /// Picks the arrangement that gives the largest checkers in the space available, whatever the device or rotation.
-    private func arrangement(for size: CGSize) -> Arrangement {
+    private func arrangement(for size: CGSize, _ k: CGFloat) -> Arrangement {
         func checker(_ board: CGSize) -> CGFloat { BoardLayout(size: board, mirrored: false).checker }
         func boardBetweenRows(taking rows: CGFloat) -> CGSize {
             let height = max(size.height - rows, 120)
@@ -76,8 +75,8 @@ struct GameScreen: View {
             let width = max(min(size.width - 16, height / 0.78), 120)
             return CGSize(width: width, height: min(width * 1.14, height))
         }
-        let stacked = boardBetweenRows(taking: 256), compact = boardBetweenRows(taking: 166)
-        let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250), 120)
+        let stacked = boardBetweenRows(taking: 256 * k), compact = boardBetweenRows(taking: 166 * k)
+        let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250 * k), 120)
         let beside = CGSize(width: besideWidth, height: besideWidth / 1.3)
 
         var best = checker(stacked) >= checker(compact) * 0.97 ? Arrangement.stacked(stacked) : .compact(compact)
@@ -118,28 +117,28 @@ struct GameScreen: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
-    private func stackedLayout(_ board: CGSize) -> some View {
+    private func stackedLayout(_ board: CGSize, _ k: CGFloat) -> some View {
         VStack(spacing: 10) {
             HStack(alignment: .center) {
                 menu
                 Spacer()
                 matchLabel
                 Spacer()
-                Color.clear.frame(width: 44, height: 44)
+                Color.clear.frame(width: 44 * k, height: 44 * k)
             }
             PlayerBadge(model: model, side: GameModel.computer)
             Spacer(minLength: 0)
             BoardView(model: model).frame(width: board.width, height: board.height)
             Spacer(minLength: 0)
             PlayerBadge(model: model, side: GameModel.player)
-            controls.frame(height: 54)
+            controls.frame(height: 54 * k)
         }
         .frame(maxWidth: max(board.width, 420))
         .padding(.horizontal, 8)
         .padding(.bottom, 6)
     }
 
-    private func compactLayout(_ board: CGSize) -> some View {
+    private func compactLayout(_ board: CGSize, _ k: CGFloat) -> some View {
         VStack(spacing: 6) {
             HStack(spacing: 8) {
                 menu
@@ -154,14 +153,14 @@ struct GameScreen: View {
                 // The buttons keep their side-by-side width; the badge takes what is left.
                 controls.layoutPriority(1)
             }
-            .frame(height: 54)
+            .frame(height: 54 * k)
         }
         .frame(maxWidth: max(board.width, 420))
         .padding(.horizontal, 8)
         .padding(.bottom, 4)
     }
 
-    private func besideLayout(_ board: CGSize) -> some View {
+    private func besideLayout(_ board: CGSize, _ k: CGFloat) -> some View {
         HStack(spacing: 12) {
             VStack(spacing: 10) {
                 HStack { menu; Spacer() }
@@ -169,14 +168,14 @@ struct GameScreen: View {
                 Spacer(minLength: 0)
                 matchLabel
             }
-            .frame(maxWidth: 180)
+            .frame(maxWidth: 180 * k)
             BoardView(model: model).frame(width: board.width, height: board.height)
             VStack(spacing: 10) {
                 Spacer(minLength: 0)
                 controls
                 PlayerBadge(model: model, side: GameModel.player, stacked: true)
             }
-            .frame(maxWidth: 180)
+            .frame(maxWidth: 180 * k)
         }
         .padding(.vertical, 4)
     }
@@ -205,9 +204,13 @@ struct GameScreen: View {
             Image(systemName: "ellipsis.circle.fill")
                 .font(.title)
                 .symbolRenderingMode(.hierarchical)
-                .frame(width: 44, height: 44)
+                .frame(minWidth: 44, minHeight: 44)
         }
         .accessibilityLabel("Menu")
+        // On the menu button, so that on an iPad the question appears beside it rather than mid-screen.
+        .confirmationDialog(resignTitle, isPresented: $confirmingResign, titleVisibility: .visible) {
+            Button("Resign", role: .destructive, action: model.resign)
+        }
     }
 
     /// The buttons for whatever the player can do right now.
@@ -274,13 +277,14 @@ struct ControlButtonStyle: ButtonStyle {
         let wide: Bool
         @Environment(\.isProminent) private var prominent
         @Environment(\.isEnabled) private var enabled
+        @Environment(\.chromeScale) private var k
 
         var body: some View {
             configuration.label
                 .font(.headline)
                 .lineLimit(1)
-                .padding(.horizontal, 18)
-                .frame(minWidth: 108, maxWidth: wide ? .infinity : nil, minHeight: wide ? 52 : 46)
+                .padding(.horizontal, 18 * k)
+                .frame(minWidth: 108 * k, maxWidth: wide ? .infinity : nil, minHeight: (wide ? 52 : 46) * k)
                 .background(prominent ? AnyShapeStyle(accent) : AnyShapeStyle(.white.opacity(0.14)), in: .capsule)
                 .foregroundStyle(prominent ? .black : .white)
                 .opacity(enabled ? (configuration.isPressed ? 0.7 : 1) : 0.35)
