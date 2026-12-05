@@ -13,6 +13,7 @@ Reads the bundle id from App/project.yml (or ASC_BUNDLE_ID) and the listing text
     Tools/asc.py build [1.0] [7]        attach a processed build to the version (latest if omitted)
     Tools/asc.py price                  set the app to free in all territories
     Tools/asc.py review-info            copy contact info into App Review details
+    Tools/asc.py version 1.1            start a new version, for an update to an app already on sale
     Tools/asc.py submit                 create the review submission and submit it
     Tools/asc.py testflight EMAIL [NAME] [BUILD]   invite an outside tester to a build (latest if omitted)
     Tools/asc.py all                    metadata + screenshots + build + price + review-info (no submit)
@@ -345,7 +346,14 @@ def cmd_price(asc):
             "included": [{"type": "territoryAvailabilities", "id": "${" + t["id"] + "}",
                           "attributes": {"available": True},
                           "relationships": {"territory": {"data": t}}} for t in territories]}
-    asc.call("POST", "https://api.appstoreconnect.apple.com/v2/appAvailabilities", json=body)
+    try:
+        asc.call("POST", "https://api.appstoreconnect.apple.com/v2/appAvailabilities", json=body)
+    except RuntimeError as e:
+        # Set once, when the app first went on sale; an update keeps it.
+        if "already exists" not in str(e):
+            raise
+        print("✓ availability already set")
+        return
     print(f"✓ available in {len(territories)} territories")
 
 
@@ -397,6 +405,19 @@ def cmd_submit(asc):
     })
     asc.patch(f"/reviewSubmissions/{sub['id']}", "reviewSubmissions", sub["id"], {"submitted": True})
     print(f"✓ submitted {v['attributes']['versionString']} for review")
+
+
+def cmd_version(asc, version=None):
+    """Starts a new App Store version, for an update to an app that is already on sale."""
+    if not version:
+        die("usage: Tools/asc.py version 1.1")
+    app = find_app(asc)
+    existing = editable_version(asc, app["id"], required=False)
+    if existing:
+        print(f"version {existing['attributes']['versionString']} is already open for editing")
+        return
+    asc.post("/appStoreVersions", "appStoreVersions", {"platform": "IOS", "versionString": version}, {"app": ref("apps", app["id"])})
+    print(f"✓ created version {version}")
 
 
 def cmd_testflight(asc, email=None, first_name="", build_number=None):
@@ -468,6 +489,8 @@ def main():
         cmd_review_info(asc)
     elif cmd == "submit":
         cmd_submit(asc)
+    elif cmd == "version":
+        cmd_version(asc, *rest)
     elif cmd == "testflight":
         cmd_testflight(asc, *rest)
     elif cmd == "all":
