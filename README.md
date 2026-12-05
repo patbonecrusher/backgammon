@@ -1,6 +1,6 @@
 # Crawford Backgammon
 
-A native iPhone backgammon game (on the App Store as *Crawford Backgammon*): play matches for points against a computer opponent with five levels, on a board
+A native iPhone backgammon game ([on the App Store](https://apps.apple.com/app/id6840659729) as *Crawford Backgammon*): play matches for points against a computer opponent with five levels, on a board
 that looks good in portrait and landscape.
 
 **Completely free, with no ads, no in-app purchases and no account.** No tracking or network access either.
