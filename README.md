@@ -1,6 +1,6 @@
 # Crawford Backgammon
 
-A native iPhone backgammon game ([on the App Store](https://apps.apple.com/app/id6840659729) as *Crawford Backgammon*): play matches for points against a computer opponent with five levels, on a board
+A native iPhone and iPad backgammon game ([on the App Store](https://apps.apple.com/app/id6840659729) as *Crawford Backgammon*): play matches for points against a computer opponent with five levels, on a board
 that looks good in portrait and landscape.
 
 **Completely free, with no ads, no in-app purchases and no account.** No tracking or network access either.
@@ -42,7 +42,7 @@ App Store builds: see [RELEASING.md](RELEASING.md).
 | --- | --- |
 | `Sources/BackgammonCore/` | Platform-neutral core: board, legal moves, match and cube rules, the network and the bot |
 | `Sources/BackgammonCore/Resources/net.bin` | The trained network (about 100 KB) |
-| `App/` | The iPhone app: `project.yml`, `Sources/` (game model, board views, screens), assets |
+| `App/` | The iPhone and iPad app: `project.yml`, `Sources/` (game model, board views, screens), assets |
 | `Tests/BackgammonCoreTests/` | Unit tests (`swift test`) |
 | `App/UITests/` | A UI test that taps, drags, undoes and finishes a turn |
 | `Tools/Train` | Self-play trainer that produces `net.bin` |

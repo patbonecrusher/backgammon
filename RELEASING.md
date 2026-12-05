@@ -30,6 +30,17 @@ Tools/screenshots.sh          # builds for the simulator and writes Marketing/sc
 It launches the prepared positions (`-demo midgame` and so on) on an iPhone Pro Max simulator, which gives the
 6.9-inch size App Store Connect asks for.
 
+`Tools/screenshots.sh --ipad` and `--duo` do the same on a 13-inch iPad and on the outside of a folded iPhone Duo,
+writing `Marketing/ipad-*.png` and `duo-*.png`; upload them with `Tools/asc.py screenshots --ipad` or `--duo`.
+
+To check layouts by eye in both orientations (the command line cannot rotate a simulator), run the layout tour,
+which saves a picture of every screen:
+
+```sh
+TEST_RUNNER_TOUR_DIR=/tmp/tour xcodebuild -project App/Backgammon.xcodeproj -scheme Backgammon \
+    -destination 'platform=iOS Simulator,name=iPad Pro 13-inch (M5)' test -only-testing:BackgammonUITests/LayoutTour
+```
+
 ## Icon
 
 ```sh

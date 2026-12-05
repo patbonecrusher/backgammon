@@ -77,7 +77,8 @@ struct GameScreen: View {
         }
         let stacked = boardBetweenRows(taking: 256 * k), compact = boardBetweenRows(taking: 166 * k)
         let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250 * k), 120)
-        let beside = CGSize(width: besideWidth, height: besideWidth / 1.3)
+        // On an iPad the width runs out first, so the board grows taller, up to square, to use the height.
+        let beside = CGSize(width: besideWidth, height: k > 1 ? min(size.height - 8, besideWidth) : besideWidth / 1.3)
 
         var best = checker(stacked) >= checker(compact) * 0.97 ? Arrangement.stacked(stacked) : .compact(compact)
         if checker(beside) > max(checker(stacked), checker(compact)) * 1.03 { best = .beside(beside) }
@@ -240,10 +241,10 @@ struct GameScreen: View {
     private var controlButtons: some View {
         if model.playerOnRoll {
             if model.canDouble { Button("Double", systemImage: "arrow.up.right.square", action: model.double) }
-            Button("Roll", systemImage: "dice", action: model.roll).environment(\.isProminent, true)
+            Button("Roll", systemImage: "dice", action: model.roll).environment(\.isProminent, true).keyboardShortcut(.space, modifiers: [])
         } else if model.turn != nil {
-            Button("Undo", systemImage: "arrow.uturn.backward", action: model.undo).disabled(!model.canUndo)
-            Button("Done", systemImage: "checkmark", action: model.finishTurn).disabled(!model.canFinish).environment(\.isProminent, model.canFinish)
+            Button("Undo", systemImage: "arrow.uturn.backward", action: model.undo).disabled(!model.canUndo).keyboardShortcut("z", modifiers: .command)
+            Button("Done", systemImage: "checkmark", action: model.finishTurn).disabled(!model.canFinish).environment(\.isProminent, model.canFinish).keyboardShortcut(.space, modifiers: [])
         } else if model.computerThinking {
             Label("Computer is playing", systemImage: "ellipsis").font(.subheadline).foregroundStyle(.secondary).symbolEffect(.variableColor)
         }

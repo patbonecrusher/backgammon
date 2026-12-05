@@ -9,7 +9,7 @@ Reads the bundle id from App/project.yml (or ASC_BUNDLE_ID) and the listing text
 
     Tools/asc.py status                 show app, version, builds, what's filled in
     Tools/asc.py metadata               description, keywords, URLs, category, age rating
-    Tools/asc.py screenshots [--duo] [files…]   replace the 6.9-inch (or iPhone Duo) screenshot set (default: Marketing/screenshot-*.png, duo-*.png)
+    Tools/asc.py screenshots [--duo|--ipad] [files…]   replace the 6.9-inch (or iPhone Duo, or 13-inch iPad) screenshot set
     Tools/asc.py build [1.0] [7]        attach a processed build to the version (latest if omitted)
     Tools/asc.py price                  set the app to free in all territories
     Tools/asc.py review-info            copy contact info into App Review details
@@ -252,11 +252,10 @@ def cmd_metadata(asc):
 
 
 def cmd_screenshots(asc, files):
-    # `--duo` fills the iPhone Duo slot from Marketing/duo-*.png instead of the 6.9-inch one.
-    duo = "--duo" in files
-    files = [f for f in files if f != "--duo"]
-    display = "APP_IPHONE_DUO" if duo else "APP_IPHONE_67"
-    files = [Path(f) for f in files] or sorted(ROOT.glob(f"Marketing/{'duo' if duo else 'screenshot'}-*.png"))
+    # `--duo` and `--ipad` fill the iPhone Duo and 13-inch iPad slots, from Marketing/duo-*.png and ipad-*.png.
+    slots = {"--duo": ("APP_IPHONE_DUO", "duo"), "--ipad": ("APP_IPAD_PRO_3GEN_129", "ipad")}
+    display, prefix = next((slots[f] for f in files if f in slots), ("APP_IPHONE_67", "screenshot"))
+    files = [Path(f) for f in files if f not in slots] or sorted(ROOT.glob(f"Marketing/{prefix}-*.png"))
     app = find_app(asc)
     v = editable_version(asc, app["id"])
     loc = en_localization(asc, v["id"])
