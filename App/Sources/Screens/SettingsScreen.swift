@@ -14,7 +14,7 @@ struct SettingsScreen: View {
                             ForEach(BoardTheme.all) { theme in
                                 Button { settings.themeID = theme.id } label: { ThemeSwatch(theme: theme, selected: theme.id == settings.themeID) }
                                     .buttonStyle(.plain)
-                                    .accessibilityLabel("\(theme.name) board")
+                                    .accessibilityLabel("\(theme.localizedName) board")
                                     .accessibilityAddTraits(theme.id == settings.themeID ? .isSelected : [])
                             }
                         }
@@ -35,7 +35,7 @@ struct SettingsScreen: View {
                     Toggle("Highlight movable checkers", isOn: $settings.showMovable)
                     Toggle("End turn automatically", isOn: $settings.autoFinish)
                 } header: {
-                    Text("Play")
+                    Text("Gameplay")
                 } footer: {
                     Text("When off, you tap Done after moving, so you can still undo.")
                 }
@@ -79,7 +79,7 @@ private struct ThemeSwatch: View {
             }
             .frame(width: 92, height: 68)
             .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(selected ? theme.accent : .clear, lineWidth: 3) }
-            Text(theme.name).font(.caption).foregroundStyle(selected ? .primary : .secondary)
+            Text(theme.localizedName).font(.caption).foregroundStyle(selected ? .primary : .secondary)
         }
     }
 }

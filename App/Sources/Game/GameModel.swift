@@ -243,7 +243,7 @@ final class GameModel {
                 stats.addRoll(roll.white, roll.black, player: roll.white > roll.black)
                 save()
                 try await throwDice([ShownDie(id: 0, value: roll.white, side: Self.player), ShownDie(id: 1, value: roll.black, side: Self.computer)])
-                say(roll.white > roll.black ? "You start" : "Computer starts")
+                say(roll.white > roll.black ? String(localized: "You start") : String(localized: "Computer starts"))
                 try await pause(1.1)
                 say(nil)
                 syncDice()
@@ -279,7 +279,7 @@ final class GameModel {
                 sounds.play(.cube)
                 computerThinking = false
                 save()
-                say(advice.take ? "Computer takes" : "Computer drops")
+                say(advice.take ? String(localized: "Computer takes") : String(localized: "Computer drops"))
                 try await pause(1.2)
                 say(nil)
 
@@ -303,7 +303,7 @@ final class GameModel {
                     continue
                 }
                 guard let turn, turn.steps.isEmpty, turn.isFinished else { return }
-                say("No legal move")
+                say(String(localized: "No legal move"))
                 try await pause(1.5)
                 say(nil)
                 commit(turn)
@@ -318,7 +318,7 @@ final class GameModel {
                 try Task.checkCancellation()
                 computerThinking = false
                 if play.count == 0 {
-                    say("Computer cannot move")
+                    say(String(localized: "Computer cannot move"))
                     try await pause(1.4)
                     say(nil)
                 }

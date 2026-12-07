@@ -8,7 +8,8 @@ final class PlayTests: XCTestCase {
         continueAfterFailure = false
         app = XCUIApplication()
         // The player has 4-2 to play, with four checkers on the 13 point and three on the 8 point.
-        app.launchArguments = ["-demo", "midgame", "-demoFrozen", "YES"]
+        // English, whatever the simulator is set to: the test finds things by their English names.
+        app.launchArguments = ["-demo", "midgame", "-demoFrozen", "YES", "-AppleLanguages", "(en)"]
         app.launch()
     }
 

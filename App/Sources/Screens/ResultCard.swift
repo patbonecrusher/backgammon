@@ -16,19 +16,23 @@ struct ResultCard: View {
     private var matchOver: Bool { model.match.winner != nil }
 
     private var headline: String {
-        if matchOver { return playerWon ? "You win the match!" : "Computer wins the match" }
-        return playerWon ? "You win the game" : "Computer wins the game"
+        if matchOver { return playerWon ? String(localized: "You win the match!") : String(localized: "Computer wins the match") }
+        return playerWon ? String(localized: "You win the game") : String(localized: "Computer wins the game")
     }
 
     private var detail: String {
-        let points = "\(result.points) \(result.points == 1 ? "point" : "points")"
+        let points = Phrase.points(result.points)
         switch result.reason {
-        case .droppedDouble: return "\(playerWon ? "The computer" : "You") dropped the double. \(points)."
-        case .resigned: return "You resigned. \(points)."
+        case .droppedDouble:
+            return playerWon ? String(localized: "The computer dropped the double. \(points).") : String(localized: "You dropped the double. \(points).")
+        case .resigned: return String(localized: "You resigned. \(points).")
         case .boreOff:
-            let kind = result.kind == .backgammon ? "Backgammon! " : result.kind == .gammon ? "Gammon! " : ""
-            let cube = result.cube > 1 ? " with the cube on \(result.cube)" : ""
-            return "\(kind)Worth \(points)\(cube)."
+            let worth = result.cube > 1 ? String(localized: "Worth \(points) with the cube on \(result.cube).") : String(localized: "Worth \(points).")
+            switch result.kind {
+            case .backgammon: return String(localized: "Backgammon!") + " " + worth
+            case .gammon: return String(localized: "Gammon!") + " " + worth
+            case .single: return worth
+            }
         }
     }
 
@@ -70,7 +74,7 @@ struct ResultCard: View {
         }
     }
 
-    private func score(_ name: String, _ value: Int) -> some View {
+    private func score(_ name: LocalizedStringKey, _ value: Int) -> some View {
         VStack(spacing: 0) {
             Text("\(value)").font(.system(size: 40 * k, weight: .bold, design: .rounded).monospacedDigit())
             Text(name).font(.caption).foregroundStyle(.secondary)

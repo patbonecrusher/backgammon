@@ -18,8 +18,8 @@ struct NewMatchSheet: View {
                     Picker("Level", selection: $settings.level) {
                         ForEach(Level.allCases) { level in
                             VStack(alignment: .leading, spacing: 2) {
-                                Text(level.name)
-                                Text(level.blurb).font(.caption).foregroundStyle(.secondary)
+                                Text(level.localizedName)
+                                Text(level.localizedBlurb).font(.caption).foregroundStyle(.secondary)
                             }
                             .tag(level)
                         }

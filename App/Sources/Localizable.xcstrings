@@ -1,0 +1,3892 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ board": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ board"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablero %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plateau %@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plateau %@"
+          }
+        }
+      }
+    },
+    "%@ doubles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ doubles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de dobles"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de doubles"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ de doubles"
+          }
+        }
+      }
+    },
+    "%lld for, %lld against": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld for, %lld against"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld a favor, %lld en contra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pour, %lld contre"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pour, %lld contre"
+          }
+        }
+      }
+    },
+    "%lld of the computer's": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of the computer's"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld del ordenador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld à l’ordinateur"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld à l’ordinateur"
+          }
+        }
+      }
+    },
+    "%lld of yours": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld of yours"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tuyas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld à vous"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld à vous"
+          }
+        }
+      }
+    },
+    "%lld pips": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pips"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pips"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pips"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld pips"
+          }
+        }
+      }
+    },
+    "%lld points": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld points"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld puntos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld points"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld points"
+          }
+        }
+      }
+    },
+    "%lld rolls, %@ pips on average": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld rolls, %@ pips on average"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld tiradas, %@ pips de media"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lancers, %@ pips en moyenne"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld lancers, %@ pips en moyenne"
+          }
+        }
+      }
+    },
+    "%lld won, %lld lost": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld won, %lld lost"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Victorias: %lld, derrotas: %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Victoires : %lld, défaites : %lld"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Victoires : %lld, défaites : %lld"
+          }
+        }
+      }
+    },
+    ", can move here": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", can move here"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", puedes mover aquí"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", coup possible ici"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", coup possible ici"
+          }
+        }
+      }
+    },
+    ", selected": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", selected"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", seleccionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", sélectionnée"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": ", sélectionnée"
+          }
+        }
+      }
+    },
+    "1 point": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 point"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 punto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 point"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 point"
+          }
+        }
+      }
+    },
+    "A game is worth 1 point, a gammon 2 and a backgammon 3, times the doubling cube. The first to reach the target wins the match. The Crawford rule applies.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A game is worth 1 point, a gammon 2 and a backgammon 3, times the doubling cube. The first to reach the target wins the match. The Crawford rule applies."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un juego vale 1 punto, un gammon 2 y un backgammon 3, multiplicado por el dado doblador. Quien llega primero al objetivo gana la partida. Se aplica la regla de Crawford."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une partie vaut 1 point, un gammon 2 et un backgammon 3, multiplié par le videau. Le premier à atteindre l’objectif gagne le match. La règle de Crawford s’applique."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une partie vaut 1 point, un gammon 2 et un backgammon 3, multiplié par le videau. Le premier à atteindre l’objectif gagne le match. La règle de Crawford s’applique."
+          }
+        }
+      }
+    },
+    "A game is worth 1 point. If the loser has not borne off a single checker it is a gammon, worth 2. If the loser also has a checker on the bar or in the winner's home board it is a backgammon, worth 3.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A game is worth 1 point. If the loser has not borne off a single checker it is a gammon, worth 2. If the loser also has a checker on the bar or in the winner's home board it is a backgammon, worth 3."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un juego vale 1 punto. Si el perdedor no ha retirado ninguna ficha, es un gammon y vale 2. Si además el perdedor tiene una ficha en la barra o en el tablero interior del ganador, es un backgammon y vale 3."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une partie vaut 1 point. Si le perdant n’a sorti aucun pion, c’est un gammon, qui vaut 2. Si le perdant a en plus un pion à la barre ou dans le jan intérieur du gagnant, c’est un backgammon, qui vaut 3."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une partie vaut 1 point. Si le perdant n’a sorti aucun pion, c’est un gammon, qui vaut 2. Si le perdant a en plus un pion à la barre ou dans le jan intérieur du gagnant, c’est un backgammon, qui vaut 3."
+          }
+        }
+      }
+    },
+    "A match is played to a number of points. In the first game after either side gets within one point of winning, nobody may double. This is the Crawford rule.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A match is played to a number of points. In the first game after either side gets within one point of winning, nobody may double. This is the Crawford rule."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una partida se juega a un número de puntos. En el primer juego después de que alguno de los dos queda a un punto de ganar, nadie puede doblar. Es la regla de Crawford."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un match se joue en un certain nombre de points. Dans la première partie après qu’un des deux joueurs arrive à un point de la victoire, personne ne peut doubler. C’est la règle de Crawford."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un match se joue en un certain nombre de points. Dans la première partie après qu’un des deux joueurs arrive à un point de la victoire, personne ne peut doubler. C’est la règle de Crawford."
+          }
+        }
+      }
+    },
+    "A single checker on a point is a blot. Land on an opposing blot and it goes to the bar. A checker on the bar must come back in on the far side of the board before its owner can move anything else.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A single checker on a point is a blot. Land on an opposing blot and it goes to the bar. A checker on the bar must come back in on the far side of the board before its owner can move anything else."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Una ficha sola en un punto es una ficha suelta. Si caes sobre una ficha suelta contraria, esta va a la barra. Una ficha en la barra debe volver a entrar por el lado opuesto del tablero antes de que su dueño pueda mover cualquier otra."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pion seul sur une flèche est un pion isolé. Posez-vous sur un pion isolé adverse et il va à la barre. Un pion à la barre doit rentrer du côté opposé du plateau avant que son propriétaire puisse jouer autre chose."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un pion seul sur une flèche est un pion isolé. Posez-vous sur un pion isolé adverse et il va à la barre. Un pion à la barre doit rentrer du côté opposé du plateau avant que son propriétaire puisse jouer autre chose."
+          }
+        }
+      }
+    },
+    "About": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "About"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acerca de"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À propos"
+          }
+        }
+      }
+    },
+    "Advanced": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Advanced"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avanzado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avancé"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avancé"
+          }
+        }
+      }
+    },
+    "Backgammon": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon"
+          }
+        }
+      }
+    },
+    "Backgammon!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Backgammon!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon !"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Backgammon !"
+          }
+        }
+      }
+    },
+    "Bar, you %lld, computer %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bar, you %lld, computer %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barra, tú %lld, ordenador %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre, vous %lld, ordinateur %lld"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Barre, vous %lld, ordinateur %lld"
+          }
+        }
+      }
+    },
+    "Bear-off tray, you %lld, computer %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bear-off tray, you %lld, computer %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bandeja de fichas retiradas, tú %lld, ordenador %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pions sortis, vous %lld, ordinateur %lld"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pions sortis, vous %lld, ordinateur %lld"
+          }
+        }
+      }
+    },
+    "Bearing off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bearing off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirar fichas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sortie des pions"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La sortie des pions"
+          }
+        }
+      }
+    },
+    "Before rolling, the side on roll may double the stake. The opponent either drops, losing the current stake, or takes and plays on for twice as much. Whoever takes owns the cube, and only the owner can double next.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before rolling, the side on roll may double the stake. The opponent either drops, losing the current stake, or takes and plays on for twice as much. Whoever takes owns the cube, and only the owner can double next."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de tirar, el jugador que tiene el turno puede doblar la apuesta. El oponente rechaza y pierde la apuesta actual, o acepta y sigue jugando por el doble. Quien acepta se queda con el dado, y solo su dueño puede doblar la próxima vez."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de lancer, le joueur dont c’est le tour peut doubler l’enjeu. L’adversaire refuse et perd l’enjeu en cours, ou accepte et continue pour le double. Celui qui accepte possède le videau, et seul son propriétaire peut doubler ensuite."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de lancer, le joueur dont c’est le tour peut doubler l’enjeu. L’adversaire refuse et perd l’enjeu en cours, ou accepte et continue pour le double. Celui qui accepte possède le videau, et seul son propriétaire peut doubler ensuite."
+          }
+        }
+      }
+    },
+    "Beginner": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beginner"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Principiante"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débutant"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Débutant"
+          }
+        }
+      }
+    },
+    "Board": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Board"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tablero"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plateau"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plateau"
+          }
+        }
+      }
+    },
+    "Both sides' dice come from the same system random number generator, and the computer never sees a roll in advance. Over many rolls the average is 8.17 pips and one roll in six is a double.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both sides' dice come from the same system random number generator, and the computer never sees a roll in advance. Over many rolls the average is 8.17 pips and one roll in six is a double."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los dados de ambos lados salen del mismo generador de números aleatorios del sistema, y el ordenador nunca ve una tirada por adelantado. A la larga, la media es de 8,17 pips y una de cada seis tiradas es un doble."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dés des deux camps proviennent du même générateur de nombres aléatoires du système, et l’ordinateur ne voit jamais un lancer à l’avance. Sur un grand nombre de lancers, la moyenne est de 8,17 pips et un lancer sur six est un double."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les dés des deux camps proviennent du même générateur de nombres aléatoires du système, et l’ordinateur ne voit jamais un lancer à l’avance. Sur un grand nombre de lancers, la moyenne est de 8,17 pips et un lancer sur six est un double."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Casual": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Casual"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aficionado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amateur"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amateur"
+          }
+        }
+      }
+    },
+    "Classic": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classic"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clásico"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Classique"
+          }
+        }
+      }
+    },
+    "Computer": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordenador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordinateur"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordinateur"
+          }
+        }
+      }
+    },
+    "Computer cannot move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer cannot move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador no puede mover"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur ne peut pas jouer"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur ne peut pas jouer"
+          }
+        }
+      }
+    },
+    "Computer doubles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer doubles"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador dobla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur double"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur double"
+          }
+        }
+      }
+    },
+    "Computer drops": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer drops"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador rechaza"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur refuse"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur refuse"
+          }
+        }
+      }
+    },
+    "Computer is playing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer is playing"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador está jugando"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur joue"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur joue"
+          }
+        }
+      }
+    },
+    "Computer starts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer starts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empieza el ordenador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur commence"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur commence"
+          }
+        }
+      }
+    },
+    "Computer takes": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer takes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador acepta"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur accepte"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur accepte"
+          }
+        }
+      }
+    },
+    "Computer wins the game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer wins the game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador gana el juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur gagne la partie"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur gagne la partie"
+          }
+        }
+      }
+    },
+    "Computer wins the match": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer wins the match"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador gana la partida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur gagne le match"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur gagne le match"
+          }
+        }
+      }
+    },
+    "Continue Match": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue Match"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar partida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre le match"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre le match"
+          }
+        }
+      }
+    },
+    "Crawford game: no doubling": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crawford game: no doubling"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juego Crawford: no se dobla"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie Crawford : pas de videau"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie Crawford : pas de videau"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dark"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oscuras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foncés"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foncés"
+          }
+        }
+      }
+    },
+    "Dice": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dice"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dés"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dés"
+          }
+        }
+      }
+    },
+    "Done": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Done"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        }
+      }
+    },
+    "Double": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Double"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doblar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doubler"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doubler"
+          }
+        }
+      }
+    },
+    "Doubling cube": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doubling cube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dado doblador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videau"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videau"
+          }
+        }
+      }
+    },
+    "Drop": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechazar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuser"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Refuser"
+          }
+        }
+      }
+    },
+    "End turn automatically": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "End turn automatically"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminar el turno automáticamente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer le tour automatiquement"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminer le tour automatiquement"
+          }
+        }
+      }
+    },
+    "Erase all statistics?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erase all statistics?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Borrar todas las estadísticas?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer toutes les statistiques ?"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effacer toutes les statistiques ?"
+          }
+        }
+      }
+    },
+    "Expert": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expert"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Experto"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expert"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Expert"
+          }
+        }
+      }
+    },
+    "Feedback": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Feedback"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido y vibración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son et vibrations"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son et vibrations"
+          }
+        }
+      }
+    },
+    "Gameplay": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gameplay"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu"
+          }
+        }
+      }
+    },
+    "Games": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Games"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juegos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Parties"
+          }
+        }
+      }
+    },
+    "Gammon!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammon!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Gammon!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammon !"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammon !"
+          }
+        }
+      }
+    },
+    "Gammons": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammons"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammons"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammons"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gammons"
+          }
+        }
+      }
+    },
+    "Haptics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Haptics"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibración"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrations"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vibrations"
+          }
+        }
+      }
+    },
+    "Highlight movable checkers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Highlight movable checkers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resaltar las fichas que pueden mover"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre en évidence les pions jouables"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre en évidence les pions jouables"
+          }
+        }
+      }
+    },
+    "Hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice"
+          }
+        }
+      }
+    },
+    "Hint: %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hint: %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pista: %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice : %@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indice : %@"
+          }
+        }
+      }
+    },
+    "Hitting": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hitting"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Capturar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frapper"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frapper"
+          }
+        }
+      }
+    },
+    "How to move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "How to move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo mover"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment jouer"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment jouer"
+          }
+        }
+      }
+    },
+    "Intermediate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intermediate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intermedio"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intermédiaire"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Intermédiaire"
+          }
+        }
+      }
+    },
+    "Knows the rules, makes plenty of mistakes.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Knows the rules, makes plenty of mistakes."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conoce las reglas y comete muchos errores."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connaît les règles, fait beaucoup d’erreurs."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connaît les règles, fait beaucoup d’erreurs."
+          }
+        }
+      }
+    },
+    "Left": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izquierda"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À gauche"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À gauche"
+          }
+        }
+      }
+    },
+    "Level": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Niveau"
+          }
+        }
+      }
+    },
+    "Light": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Light"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Claras"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clairs"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clairs"
+          }
+        }
+      }
+    },
+    "Looks one roll ahead before moving.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks one roll ahead before moving."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira una tirada por delante antes de mover."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anticipe un lancer avant de jouer."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anticipe un lancer avant de jouer."
+          }
+        }
+      }
+    },
+    "Looks two rolls ahead and handles the cube carefully.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Looks two rolls ahead and handles the cube carefully."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mira dos tiradas por delante y maneja el dado doblador con cuidado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anticipe deux lancers et manie le videau avec soin."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anticipe deux lancers et manie le videau avec soin."
+          }
+        }
+      }
+    },
+    "Main Menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Main Menu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menú principal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu principal"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu principal"
+          }
+        }
+      }
+    },
+    "Match": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match"
+          }
+        }
+      }
+    },
+    "Match to %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match to %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partida a %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match en %lld"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match en %lld"
+          }
+        }
+      }
+    },
+    "Matches": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matches"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partidas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matchs"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Matchs"
+          }
+        }
+      }
+    },
+    "Menu": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menú"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menu"
+          }
+        }
+      }
+    },
+    "Midnight": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Midnight"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Medianoche"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuit"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minuit"
+          }
+        }
+      }
+    },
+    "Move all fifteen of your checkers round the board into your home board, the six points at the bottom on your home side, then bear them off. The first to bear off every checker wins the game.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move all fifteen of your checkers round the board into your home board, the six points at the bottom on your home side, then bear them off. The first to bear off every checker wins the game."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lleva tus quince fichas alrededor del tablero hasta tu tablero interior, los seis puntos de abajo en tu lado, y luego retíralas. Gana el juego quien retira primero todas sus fichas."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amenez vos quinze pions autour du plateau jusqu’à votre jan intérieur, les six flèches du bas de votre côté, puis sortez-les. Le premier à sortir tous ses pions gagne la partie."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Amenez vos quinze pions autour du plateau jusqu’à votre jan intérieur, les six flèches du bas de votre côté, puis sortez-les. Le premier à sortir tous ses pions gagne la partie."
+          }
+        }
+      }
+    },
+    "Moving": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moving"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mover"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les déplacements"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les déplacements"
+          }
+        }
+      }
+    },
+    "New Match": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Match"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nueva partida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau match"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nouveau match"
+          }
+        }
+      }
+    },
+    "Next Game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next Game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguiente juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie suivante"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie suivante"
+          }
+        }
+      }
+    },
+    "No games yet": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No games yet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no hay juegos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune partie pour l’instant"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune partie pour l’instant"
+          }
+        }
+      }
+    },
+    "No legal move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No legal move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay jugada posible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun coup possible"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun coup possible"
+          }
+        }
+      }
+    },
+    "No move": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No move"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin jugada"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun coup"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun coup"
+          }
+        }
+      }
+    },
+    "Once all your checkers are in your home board, each number bears off a checker from that point. A number higher than your furthest checker bears off the furthest one.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Once all your checkers are in your home board, each number bears off a checker from that point. A number higher than your furthest checker bears off the furthest one."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuando todas tus fichas están en tu tablero interior, cada número retira una ficha de ese punto. Un número mayor que tu ficha más lejana retira la más lejana."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois tous vos pions dans votre jan intérieur, chaque nombre sort un pion de la flèche correspondante. Un nombre plus grand que votre pion le plus éloigné sort ce dernier."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois tous vos pions dans votre jan intérieur, chaque nombre sort un pion de la flèche correspondante. Un nombre plus grand que votre pion le plus éloigné sort ce dernier."
+          }
+        }
+      }
+    },
+    "Opponent": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Opponent"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oponente"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adversaire"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adversaire"
+          }
+        }
+      }
+    },
+    "Play": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouer"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouer"
+          }
+        }
+      }
+    },
+    "Play to": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play to"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jugar a"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouer en"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jouer en"
+          }
+        }
+      }
+    },
+    "Playing to %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Playing to %lld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se juega a %lld"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match en %lld"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Match en %lld"
+          }
+        }
+      }
+    },
+    "Plays sensibly but slips now and then.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plays sensibly but slips now and then."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juega con sensatez, pero falla de vez en cuando."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joue raisonnablement, mais se trompe de temps en temps."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Joue raisonnablement, mais se trompe de temps en temps."
+          }
+        }
+      }
+    },
+    "Point %lld, %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Point %lld, %@"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Punto %lld, %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flèche %lld, %@"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Flèche %lld, %@"
+          }
+        }
+      }
+    },
+    "Points": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Points"
+          }
+        }
+      }
+    },
+    "Privacy policy": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privacy policy"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Política de privacidad"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Politique de confidentialité"
+          }
+        }
+      }
+    },
+    "Reset Statistics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reset Statistics"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Borrar estadísticas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser les statistiques"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réinitialiser les statistiques"
+          }
+        }
+      }
+    },
+    "Resign": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resign"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner"
+          }
+        }
+      }
+    },
+    "Resign Game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resign Game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonar el juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner la partie"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner la partie"
+          }
+        }
+      }
+    },
+    "Resign this game and give up %lld points?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resign this game and give up %lld points?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Abandonar este juego y ceder %lld puntos?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner cette partie et céder %lld points ?"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner cette partie et céder %lld points ?"
+          }
+        }
+      }
+    },
+    "Resign this game and give up 1 point?": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resign this game and give up 1 point?"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Abandonar este juego y ceder 1 punto?"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner cette partie et céder 1 point ?"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner cette partie et céder 1 point ?"
+          }
+        }
+      }
+    },
+    "Right": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Derecha"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À droite"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À droite"
+          }
+        }
+      }
+    },
+    "Roll": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roll"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tirar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancer"
+          }
+        }
+      }
+    },
+    "Roll two dice and move one checker for each number, or the same checker twice. A double is played four times. You move towards your home board; the computer moves the other way. A checker can land on any point that does not hold two or more opposing checkers. You must play both numbers if you can. If only one can be played, it must be the larger when there is a choice.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Roll two dice and move one checker for each number, or the same checker twice. A double is played four times. You move towards your home board; the computer moves the other way. A checker can land on any point that does not hold two or more opposing checkers. You must play both numbers if you can. If only one can be played, it must be the larger when there is a choice."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tira dos dados y mueve una ficha por cada número, o la misma ficha dos veces. Un doble se juega cuatro veces. Tú mueves hacia tu tablero interior; el ordenador mueve en sentido contrario. Una ficha puede caer en cualquier punto que no tenga dos o más fichas contrarias. Debes jugar ambos números si puedes. Si solo se puede jugar uno, debe ser el mayor cuando hay elección."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancez deux dés et déplacez un pion pour chaque nombre, ou le même pion deux fois. Un double se joue quatre fois. Vous avancez vers votre jan intérieur ; l’ordinateur avance dans l’autre sens. Un pion peut se poser sur toute flèche qui ne porte pas deux pions adverses ou plus. Vous devez jouer les deux nombres si c’est possible. Si un seul peut être joué, ce doit être le plus grand lorsqu’il y a le choix."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancez deux dés et déplacez un pion pour chaque nombre, ou le même pion deux fois. Un double se joue quatre fois. Vous avancez vers votre jan intérieur ; l’ordinateur avance dans l’autre sens. Un pion peut se poser sur toute flèche qui ne porte pas deux pions adverses ou plus. Vous devez jouer les deux nombres si c’est possible. Si un seul peut être joué, ce doit être le plus grand lorsqu’il y a le choix."
+          }
+        }
+      }
+    },
+    "Rules": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rules"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reglas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Règles"
+          }
+        }
+      }
+    },
+    "Scoring": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scoring"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puntuación"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le score"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le pointage"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Settings"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajustes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Show pip counts": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show pip counts"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mostrar el conteo de pips"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le compte de pips"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le compte de pips"
+          }
+        }
+      }
+    },
+    "Single game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Single game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juego único"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie unique"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partie unique"
+          }
+        }
+      }
+    },
+    "Slate": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Slate"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pizarra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ardoise"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ardoise"
+          }
+        }
+      }
+    },
+    "Solid positional play, no lookahead.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solid positional play, no lookahead."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Juego posicional sólido, sin anticipación."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu de position solide, sans anticipation."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeu de position solide, sans anticipation."
+          }
+        }
+      }
+    },
+    "Sound": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sound"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sonido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Son"
+          }
+        }
+      }
+    },
+    "Source code on GitHub": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source code on GitHub"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Código fuente en GitHub"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source sur GitHub"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Code source sur GitHub"
+          }
+        }
+      }
+    },
+    "Statistics": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estadísticas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiques"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistiques"
+          }
+        }
+      }
+    },
+    "Stats": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estadísticas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stats"
+          }
+        }
+      }
+    },
+    "Take": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aceptar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepter"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Accepter"
+          }
+        }
+      }
+    },
+    "Take, and the game is worth %lld points with the cube on your side. Drop, and you lose %lld points now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take, and the game is worth %lld points with the cube on your side. Drop, and you lose %lld points now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si aceptas, el juego vale %lld puntos y el dado queda de tu lado. Si rechazas, pierdes %lld puntos ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptez, et la partie vaut %lld points avec le videau de votre côté. Refusez, et vous perdez %lld points maintenant."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptez, et la partie vaut %lld points avec le videau de votre côté. Refusez, et vous perdez %lld points maintenant."
+          }
+        }
+      }
+    },
+    "Take, and the game is worth %lld points with the cube on your side. Drop, and you lose 1 point now.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take, and the game is worth %lld points with the cube on your side. Drop, and you lose 1 point now."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si aceptas, el juego vale %lld puntos y el dado queda de tu lado. Si rechazas, pierdes 1 punto ahora."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptez, et la partie vaut %lld points avec le videau de votre côté. Refusez, et vous perdez 1 point maintenant."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acceptez, et la partie vaut %lld points avec le videau de votre côté. Refusez, et vous perdez 1 point maintenant."
+          }
+        }
+      }
+    },
+    "Tap a checker to see where it can go, then tap a marker. Or drag the checker there. Undo takes back a move, and Done ends your turn.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a checker to see where it can go, then tap a marker. Or drag the checker there. Undo takes back a move, and Done ends your turn."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca una ficha para ver adónde puede ir y luego toca un marcador. O arrastra la ficha hasta allí. Deshacer retira un movimiento y Listo termina tu turno."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un pion pour voir où il peut aller, puis touchez un repère. Ou faites-y glisser le pion. Annuler reprend un coup et Terminé met fin à votre tour."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Touchez un pion pour voir où il peut aller, puis touchez un repère. Ou faites-y glisser le pion. Annuler reprend un coup et Terminé met fin à votre tour."
+          }
+        }
+      }
+    },
+    "The aim": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The aim"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El objetivo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le but"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le but"
+          }
+        }
+      }
+    },
+    "The computer dropped the double. %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The computer dropped the double. %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El ordenador rechazó el doble. %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur a refusé le double. %@."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’ordinateur a refusé le double. %@."
+          }
+        }
+      }
+    },
+    "The doubling cube": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The doubling cube"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El dado doblador"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le videau"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le videau"
+          }
+        }
+      }
+    },
+    "Tuscany": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tuscany"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toscana"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toscane"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toscane"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deshacer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Version": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Versión"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version"
+          }
+        }
+      }
+    },
+    "When off, you tap Done after moving, so you can still undo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "When off, you tap Done after moving, so you can still undo."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si está desactivado, tocas Listo después de mover, así que aún puedes deshacer."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l’option est désactivée, vous touchez Terminé après avoir joué et pouvez donc encore annuler."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Si l’option est désactivée, vous touchez Terminé après avoir joué et pouvez donc encore annuler."
+          }
+        }
+      }
+    },
+    "Worth %@ with the cube on %lld.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worth %@ with the cube on %lld."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vale %@ con el dado en %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaut %@ avec le videau à %lld."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaut %@ avec le videau à %lld."
+          }
+        }
+      }
+    },
+    "Worth %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Worth %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vale %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaut %@."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vaut %@."
+          }
+        }
+      }
+    },
+    "You": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tú"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous"
+          }
+        }
+      }
+    },
+    "You dropped the double. %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You dropped the double. %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechazaste el doble. %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez refusé le double. %@."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez refusé le double. %@."
+          }
+        }
+      }
+    },
+    "You resigned. %@.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You resigned. %@."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonaste. %@."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez abandonné. %@."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous avez abandonné. %@."
+          }
+        }
+      }
+    },
+    "You start": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You start"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empiezas tú"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous commencez"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous commencez"
+          }
+        }
+      }
+    },
+    "You win the game": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You win the game"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ganas el juego"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous gagnez la partie"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous gagnez la partie"
+          }
+        }
+      }
+    },
+    "You win the match!": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You win the match!"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¡Ganas la partida!"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous gagnez le match !"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous gagnez le match !"
+          }
+        }
+      }
+    },
+    "Your checkers": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your checkers"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus fichas"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos pions"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos pions"
+          }
+        }
+      }
+    },
+    "Your home board": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your home board"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu tablero interior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre jan intérieur"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre jan intérieur"
+          }
+        }
+      }
+    },
+    "Your results against each level will appear here.": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your results against each level will appear here."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí aparecerán tus resultados contra cada nivel."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos résultats contre chaque niveau apparaîtront ici."
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos résultats contre chaque niveau apparaîtront ici."
+          }
+        }
+      }
+    },
+    "bar": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "bar"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "barra"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "barre"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "barre"
+          }
+        }
+      }
+    },
+    "empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "empty"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vacío"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vide"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "vide"
+          }
+        }
+      }
+    },
+    "off": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "off"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fuera"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sortie"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sortie"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

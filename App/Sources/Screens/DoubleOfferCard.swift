@@ -11,7 +11,9 @@ struct DoubleOfferCard: View {
         VStack(spacing: 14) {
             CubeView(value: stake * 2, size: 52 * k)
             Text("Computer doubles").font(.title3.weight(.bold))
-            Text("Take, and the game is worth \(stake * 2) points with the cube on your side. Drop, and you lose \(stake) \(stake == 1 ? "point" : "points") now.")
+            Text(stake == 1
+                 ? "Take, and the game is worth \(stake * 2) points with the cube on your side. Drop, and you lose 1 point now."
+                 : "Take, and the game is worth \(stake * 2) points with the cube on your side. Drop, and you lose \(stake) points now.")
                 .font(.subheadline)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

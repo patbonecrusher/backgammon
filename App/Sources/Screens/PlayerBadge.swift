@@ -27,7 +27,7 @@ struct PlayerBadge: View {
                 CheckerView(colors: isPlayer != settings.playDark ? settings.theme.light : settings.theme.dark, size: CGSize(width: 22 * k, height: 22 * k))
                 VStack(alignment: .leading, spacing: 0) {
                     Text(isPlayer ? "You" : "Computer").font(.subheadline.weight(.semibold)).lineLimit(1).fixedSize()
-                    if !isPlayer { Text(model.level.name).font(.caption2).foregroundStyle(.secondary).lineLimit(1).fixedSize() }
+                    if !isPlayer { Text(model.level.localizedName).font(.caption2).foregroundStyle(.secondary).lineLimit(1).fixedSize() }
                 }
             }
             if !stacked { Spacer(minLength: 0) }

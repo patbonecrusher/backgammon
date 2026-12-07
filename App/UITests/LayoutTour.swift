@@ -20,7 +20,7 @@ final class LayoutTour: XCTestCase {
 
     private func launch(_ arguments: String...) -> XCUIApplication {
         let app = XCUIApplication()
-        app.launchArguments = arguments
+        app.launchArguments = arguments + ["-AppleLanguages", "(en)"]
         app.launch()
         return app
     }

@@ -36,6 +36,12 @@ xcodebuild -project App/Backgammon.xcodeproj -scheme Backgammon \
 
 App Store builds: see [RELEASING.md](RELEASING.md).
 
+## Languages
+
+English, Canadian English, Spanish, French and Canadian French. All the text is in
+`App/Sources/Localizable.xcstrings`, keyed by the English. To add a language, open that file in Xcode and add it
+there; to preview one, launch with `-AppleLanguages "(fr)"`.
+
 ## Layout
 
 | Path | Purpose |

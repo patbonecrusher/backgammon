@@ -16,11 +16,11 @@ struct StatsScreen: View {
                     ForEach(Level.allCases) { level in
                         let record = stats.record(for: level)
                         if record.gamesWon + record.gamesLost > 0 {
-                            Section(level.name) {
-                                LabeledContent("Matches", value: "\(record.matchesWon) won, \(record.matchesLost) lost")
-                                LabeledContent("Games", value: "\(record.gamesWon) won, \(record.gamesLost) lost")
-                                LabeledContent("Gammons", value: "\(record.gammonsWon) won, \(record.gammonsLost) lost")
-                                LabeledContent("Points", value: "\(record.pointsWon) for, \(record.pointsLost) against")
+                            Section(level.localizedName) {
+                                LabeledContent("Matches", value: String(localized: "\(record.matchesWon) won, \(record.matchesLost) lost"))
+                                LabeledContent("Games", value: String(localized: "\(record.gamesWon) won, \(record.gamesLost) lost"))
+                                LabeledContent("Gammons", value: String(localized: "\(record.gammonsWon) won, \(record.gammonsLost) lost"))
+                                LabeledContent("Points", value: String(localized: "\(record.pointsWon) for, \(record.pointsLost) against"))
                             }
                         }
                     }
@@ -45,7 +45,7 @@ struct StatsScreen: View {
         .preferredColorScheme(.dark)
     }
 
-    private func diceRow(_ name: String, _ record: DiceRecord) -> some View {
+    private func diceRow(_ name: LocalizedStringKey, _ record: DiceRecord) -> some View {
         LabeledContent(name) {
             VStack(alignment: .trailing) {
                 Text("\(record.rolls) rolls, \(record.averagePips.formatted(.number.precision(.fractionLength(2)))) pips on average")

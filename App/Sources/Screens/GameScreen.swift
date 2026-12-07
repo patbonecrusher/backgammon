@@ -50,7 +50,7 @@ struct GameScreen: View {
 
     private var resignTitle: String {
         let cost = model.resignationCost
-        return "Resign this game and give up \(cost) \(cost == 1 ? "point" : "points")?"
+        return cost == 1 ? String(localized: "Resign this game and give up 1 point?") : String(localized: "Resign this game and give up \(cost) points?")
     }
 
     // MARK: Layouts
@@ -297,6 +297,8 @@ struct ControlButtonStyle: ButtonStyle {
             configuration.label
                 .font(.headline)
                 .lineLimit(1)
+                // Some languages need more room than English ("Estadísticas").
+                .minimumScaleFactor(0.7)
                 .padding(.horizontal, 18 * k)
                 .frame(minWidth: 108 * k, maxWidth: wide ? .infinity : nil, minHeight: (wide ? 52 : 46) * k)
                 .background(prominent ? AnyShapeStyle(accent) : AnyShapeStyle(.white.opacity(0.14)), in: .capsule)

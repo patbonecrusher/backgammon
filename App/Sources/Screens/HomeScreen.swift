@@ -8,7 +8,8 @@ struct HomeScreen: View {
     let startMatch: () -> Void
 
     @Environment(AppSettings.self) private var settings
-    @State private var sheet: Sheet?
+    /// `-demoSheet stats` opens that sheet at launch, for screenshots.
+    @State private var sheet = Sheet(rawValue: UserDefaults.standard.string(forKey: "demoSheet") ?? "")
 
     private enum Sheet: String, Identifiable {
         case newMatch, stats, settings, rules

@@ -184,12 +184,12 @@ struct BoardView: View {
 
     private func describe(_ lane: Int) -> String {
         let board = model.board
-        let landing = model.routes.contains { $0.to == lane } ? ", can move here" : ""
-        if lane == Step.off { return "Bear-off tray, you \(board.off(GameModel.player)), computer \(board.off(GameModel.computer))" + landing }
-        if lane == Board.bar { return "Bar, you \(board.bar(GameModel.player)), computer \(board.bar(GameModel.computer))" }
+        let landing = model.routes.contains { $0.to == lane } ? String(localized: ", can move here") : ""
+        if lane == Step.off { return String(localized: "Bear-off tray, you \(board.off(GameModel.player)), computer \(board.off(GameModel.computer))") + landing }
+        if lane == Board.bar { return String(localized: "Bar, you \(board.bar(GameModel.player)), computer \(board.bar(GameModel.computer))") }
         let mine = board[GameModel.player, lane], theirs = board[GameModel.computer, 23 - lane]
-        let contents = mine > 0 ? "\(mine) of yours" : theirs > 0 ? "\(theirs) of the computer's" : "empty"
-        return "Point \(lane + 1), \(contents)\(lane == model.selection ? ", selected" : "")" + landing
+        let contents = mine > 0 ? String(localized: "\(mine) of yours") : theirs > 0 ? String(localized: "\(theirs) of the computer's") : String(localized: "empty")
+        return String(localized: "Point \(lane + 1), \(contents)") + (lane == model.selection ? String(localized: ", selected") : "") + landing
     }
 }
 
