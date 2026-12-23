@@ -523,6 +523,35 @@
         }
       }
     },
+    "As many dice as possible must be played": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "As many dice as possible must be played"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay que jugar tantos dados como sea posible"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il faut jouer autant de dés que possible"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il faut jouer autant de dés que possible"
+          }
+        }
+      }
+    },
     "Backgammon": {
       "extractionState": "manual",
       "localizations": {
@@ -751,6 +780,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Plateau"
+          }
+        }
+      }
+    },
+    "Both dice must be played": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Both dice must be played"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay que jugar los dos dados"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux dés doivent être joués"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les deux dés doivent être joués"
           }
         }
       }
@@ -3361,6 +3419,35 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le videau"
+          }
+        }
+      }
+    },
+    "The larger die must be played": {
+      "extractionState": "manual",
+      "localizations": {
+        "en-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The larger die must be played"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hay que jugar el dado mayor"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dé le plus élevé doit être joué"
+          }
+        },
+        "fr-CA": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dé le plus élevé doit être joué"
           }
         }
       }

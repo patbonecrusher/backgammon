@@ -98,6 +98,18 @@ final class RulesTests: XCTestCase {
         XCTAssertEqual(Turn(board: .start, side: .white, dice: 2, 2).routes(from: 12).map(\.to).sorted(), [4, 6, 8, 10])
     }
 
+    /// A 6-3 where only one checker can play both numbers; the others that could play the 3 are held back.
+    func testWithheldLanes() {
+        let position = board(white: [(10, 1), (6, 2), (5, 5), (3, 2), (2, 1), (1, 4)], black: [(19, 2), (23, 2), (5, 11)])
+        var turn = Turn(board: position, side: .white, dice: 3, 6)
+        XCTAssertEqual(turn.owed, 2)
+        XCTAssertEqual(Set(turn.legalSteps().map(\.from)), [10])
+        XCTAssertEqual(turn.withheldLanes, [6, 5])
+        turn.apply(turn.legalSteps()[0])
+        XCTAssertEqual(turn.withheldLanes, [])
+        XCTAssertEqual(Turn(board: .start, side: .white, dice: 3, 1).withheldLanes, [])
+    }
+
     func testTurnAgreesWithPlays() {
         var rng = SystemRandomNumberGenerator()
         for _ in 0..<300 {

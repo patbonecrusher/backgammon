@@ -46,7 +46,9 @@ final class GameModel {
     private(set) var bearOffCount = 0
     private(set) var bearOffLandedCount = 0
 
-    private var undoStack: [[Checker]] = []
+    /// One entry per move the player made, however many dice it used: the checkers and the number of steps before it.
+    private var noteTask: Task<Void, Never>?
+    private var undoStack: [(checkers: [Checker], steps: Int)] = []
     private var isAnimating = false
     private var recordedGames: Int
     private var task: Task<Void, Never>?
@@ -84,6 +86,8 @@ final class GameModel {
     var board: Board { turn?.board ?? match.board }
     /// Lanes holding a checker the player may move now.
     var movableLanes: Set<Int> { isAnimating ? [] : Set(turn?.legalSteps().map(\.from) ?? []) }
+    /// Checkers the dice could move but the rules will not let go: tapping one says why.
+    var withheldLanes: Set<Int> { isAnimating ? [] : turn?.withheldLanes ?? [] }
 
     func pips(_ side: Side) -> Int { board.pips(side) }
 
@@ -173,6 +177,9 @@ final class GameModel {
         guard let lane, lane == Step.off || (0...Board.bar).contains(lane) else { clearSelection(); return }
         if selection != nil, let route = routes.first(where: { $0.to == lane }) {
             perform(route.steps)
+        } else if turn.withheldLanes.contains(lane) {
+            clearSelection()
+            explainWithheld(turn)
         } else if lane != Step.off, lane != selection, turn.board[Self.player, lane] > 0 {
             select(lane)
         } else {
@@ -205,10 +212,15 @@ final class GameModel {
     }
 
     func undo() {
-        guard canUndo, let previous = undoStack.popLast() else { return }
-        turn?.undo()
+        guard canUndo, var turn else { return }
+        // A checker moved with both dice goes all the way back. A turn picked up from a saved match has no history,
+        // so it goes back a step at a time.
+        let previous = undoStack.popLast()
+        let target = previous?.steps ?? turn.steps.count - 1
+        while turn.steps.count > target { turn.undo() }
+        self.turn = turn
         clearSelection()
-        withAnimation(.snappy(duration: 0.3)) { checkers = previous }
+        withAnimation(.snappy(duration: 0.3)) { checkers = previous?.checkers ?? Checker.layout(for: turn.board) }
         syncDice()
         sounds.play(.move)
         save()
@@ -391,6 +403,19 @@ final class GameModel {
         withAnimation(.smooth(duration: 0.2)) { dice = shown }
     }
 
+    /// Says for a moment which rule is keeping a checker where it is.
+    private func explainWithheld(_ turn: Turn) {
+        let text = Set(turn.remaining).count == 1 ? String(localized: "As many dice as possible must be played")
+            : turn.owed == 2 ? String(localized: "Both dice must be played")
+            : String(localized: "The larger die must be played")
+        say(text)
+        noteTask?.cancel()
+        noteTask = Task {
+            try? await Task.sleep(for: .seconds(2.5))
+            if !Task.isCancelled, message == text { say(nil) }
+        }
+    }
+
     private func select(_ lane: Int) {
         let found = turn?.routes(from: lane) ?? []
         if found.isEmpty { clearSelection() } else { selection = lane; routes = found }
@@ -407,8 +432,8 @@ final class GameModel {
         hint = nil
         isAnimating = true
         Task {
+            undoStack.append((checkers, turn?.steps.count ?? 0))
             for (index, step) in steps.enumerated() {
-                undoStack.append(checkers)
                 turn?.apply(step)
                 animate(step, Self.player)
                 syncDice()

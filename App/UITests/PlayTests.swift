@@ -48,6 +48,15 @@ final class PlayTests: XCTestCase {
         waitForLabel(point(13), containing: "4 of yours")
         waitForLabel(point(9), containing: "empty")
 
+        // A move with both dice comes back in one go, not half way.
+        point(13).tap()
+        waitForLabel(point(7), containing: "can move here")
+        point(7).tap()
+        waitForLabel(point(13), containing: "3 of yours")
+        app.buttons["Undo"].tap()
+        waitForLabel(point(13), containing: "4 of yours")
+        XCTAssertFalse(app.buttons["Undo"].isEnabled)
+
         // Drag a checker from the 8 point to the 6 point with the 2.
         let from = point(8).coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
         // Dropped a little short, between the 7 and 6 points.

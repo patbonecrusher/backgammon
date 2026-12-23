@@ -142,6 +142,17 @@ public struct Turn: Sendable, Codable {
 
     public var isFinished: Bool { legalSteps().isEmpty }
 
+    /// How many of the remaining dice the rules oblige the mover to play.
+    public var owed: Int { board.maxPlayable(side, remaining) }
+
+    /// Lanes with a checker that one of the dice could move, were it not that the play has to use more dice or the larger one.
+    public var withheldLanes: Set<Int> {
+        let legal = Set(legalSteps().map(\.from))
+        return Set((0...Board.bar).filter { lane in
+            !legal.contains(lane) && Set(remaining).contains { board.step(side, from: lane, die: $0) != nil }
+        })
+    }
+
     public mutating func apply(_ step: Step) {
         board.apply(step, side)
         remaining.remove(at: remaining.firstIndex(of: step.die)!)

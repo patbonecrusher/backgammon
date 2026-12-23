@@ -160,7 +160,7 @@ struct BoardView: View {
                         ?? layout.nearestLane(to: lifted, among: landings, reach: layout.point * 0.8))
                 } else {
                     // A tap goes to the nearest landing place or movable checker; the model works out which it is.
-                    model.tap(layout.nearestLane(to: value.location, among: landings + Array(model.movableLanes), reach: layout.point * 0.5))
+                    model.tap(layout.nearestLane(to: value.location, among: landings + Array(model.movableLanes) + Array(model.withheldLanes), reach: layout.point * 0.5))
                 }
                 dragging = false
                 dragRejected = false
