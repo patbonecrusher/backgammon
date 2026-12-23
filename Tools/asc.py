@@ -67,6 +67,8 @@ BUNDLE_ID = _bundle_id()
 L = _listing()
 LISTING = {k: L.get(k) for k in ("description", "promotionalText", "keywords", "supportUrl", "marketingUrl", "whatsNew")}
 SUBTITLE = L.get("subtitle", "")
+# Other App Store languages: {"fr-FR": {"subtitle", "description", "promotionalText", "keywords", "whatsNew"}, …}
+LOCALIZED = L.get("localizations", {})
 PRIVACY_URL = L.get("privacyPolicyUrl", "")
 PRIMARY_CATEGORY = L.get("primaryCategory", "GAMES")
 SECONDARY_CATEGORY = L.get("secondaryCategory")
@@ -173,13 +175,13 @@ def editable_version(asc, app_id, required=True):
         "add a new version in App Store Connect to edit metadata or submit an update)")
 
 
-def en_localization(asc, version_id):
+def en_localization(asc, version_id, locale="en-US"):
     locs = asc.get(f"/appStoreVersions/{version_id}/appStoreVersionLocalizations")["data"]
     for loc in locs:
-        if loc["attributes"]["locale"] == "en-US":
+        if loc["attributes"]["locale"] == locale:
             return loc
     return asc.post("/appStoreVersionLocalizations", "appStoreVersionLocalizations",
-                    {"locale": "en-US"}, {"appStoreVersion": ref("appStoreVersions", version_id)})
+                    {"locale": locale}, {"appStoreVersion": ref("appStoreVersions", version_id)})
 
 
 # ----------------------------------------------------------------------------- commands
@@ -227,6 +229,21 @@ def cmd_metadata(asc):
         if il["attributes"]["locale"] == "en-US":
             asc.patch(f"/appInfoLocalizations/{il['id']}", "appInfoLocalizations", il["id"],
                       {"subtitle": SUBTITLE, "privacyPolicyUrl": PRIVACY_URL})
+    # The other languages: the listing text on the version, the subtitle on the app info.
+    for locale, text in LOCALIZED.items():
+        other = en_localization(asc, v["id"], locale)
+        attrs = {**{k: LISTING[k] for k in ("supportUrl", "marketingUrl") if LISTING.get(k)},
+                 **{k: text[k] for k in ("description", "promotionalText", "keywords", "whatsNew") if text.get(k)}}
+        asc.patch(f"/appStoreVersionLocalizations/{other['id']}", "appStoreVersionLocalizations", other["id"], attrs)
+        names = {"subtitle": text.get("subtitle", SUBTITLE), "privacyPolicyUrl": PRIVACY_URL}
+        existing = next((il for il in asc.get(f"/appInfos/{info['id']}/appInfoLocalizations")["data"]
+                         if il["attributes"]["locale"] == locale), None)
+        if existing:
+            asc.patch(f"/appInfoLocalizations/{existing['id']}", "appInfoLocalizations", existing["id"], names)
+        else:
+            asc.post("/appInfoLocalizations", "appInfoLocalizations",
+                     {**names, "locale": locale, "name": app["attributes"]["name"]}, {"appInfo": ref("appInfos", info["id"])})
+        print(f"✓ {locale}")
     cats = {"primaryCategory": ref("appCategories", PRIMARY_CATEGORY)}
     if SECONDARY_CATEGORY:
         cats["secondaryCategory"] = ref("appCategories", SECONDARY_CATEGORY)
