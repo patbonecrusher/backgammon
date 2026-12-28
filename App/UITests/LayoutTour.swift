@@ -30,6 +30,21 @@ final class LayoutTour: XCTestCase {
         try? XCUIScreen.main.screenshot().pngRepresentation.write(to: folder.appendingPathComponent("\(name).png"))
     }
 
+    /// The game screen alone, both ways up, in the language given by TEST_RUNNER_TOUR_LANGUAGE (French if none).
+    func testGameInAnotherLanguage() {
+        let language = ProcessInfo.processInfo.environment["TOUR_LANGUAGE"] ?? "fr"
+        for (orientation, tag) in [(UIDeviceOrientation.portrait, "portrait"), (.landscapeLeft, "landscape")] {
+            XCUIDevice.shared.orientation = orientation
+            for demo in ["midgame", "double"] {
+                let app = XCUIApplication()
+                app.launchArguments = ["-demo", demo, "-demoFrozen", "YES", "-AppleLanguages", "(\(language))"]
+                app.launch()
+                Thread.sleep(forTimeInterval: 3)
+                snap("\(language)-\(tag)-\(demo)")
+            }
+        }
+    }
+
     func testTour() {
         for (orientation, tag) in [(UIDeviceOrientation.portrait, "portrait"), (.landscapeLeft, "landscape")] {
             XCUIDevice.shared.orientation = orientation

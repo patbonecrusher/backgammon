@@ -23,7 +23,7 @@ struct GameScreen: View {
                     switch arrangement(for: proxy.size, k) {
                     case .stacked(let board): stackedLayout(board, k)
                     case .compact(let board): compactLayout(board, k)
-                    case .beside(let board): besideLayout(board, k)
+                    case .beside(let board): besideLayout(board, k, in: proxy.size)
                     }
                     overlays
                 }
@@ -76,7 +76,7 @@ struct GameScreen: View {
             return CGSize(width: width, height: min(width * 1.14, height))
         }
         let stacked = boardBetweenRows(taking: 256 * k), compact = boardBetweenRows(taking: 166 * k)
-        let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250 * k), 120)
+        let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250 * k - 16), 120)
         // On an iPad the width runs out first, so the board grows taller, up to square, to use the height.
         let beside = CGSize(width: besideWidth, height: k > 1 ? min(size.height - 8, besideWidth) : besideWidth / 1.3)
 
@@ -162,24 +162,28 @@ struct GameScreen: View {
         .padding(.bottom, 4)
     }
 
-    private func besideLayout(_ board: CGSize, _ k: CGFloat) -> some View {
-        HStack(spacing: 12) {
+    private func besideLayout(_ board: CGSize, _ k: CGFloat, in size: CGSize) -> some View {
+        // Each side gets half of what the board leaves. Left to themselves the columns do not share: the one with
+        // a spacer in it takes all it is allowed and pushes the buttons off the edge of an iPad.
+        let side = max(min((size.width - board.width - 40) / 2, 180 * k), 60)
+        return HStack(spacing: 12) {
             VStack(spacing: 10) {
                 HStack { menu; Spacer(); hintButton }
                 PlayerBadge(model: model, side: GameModel.computer, stacked: true)
                 Spacer(minLength: 0)
                 matchLabel
             }
-            .frame(maxWidth: 180 * k)
+            .frame(width: side)
             BoardView(model: model).frame(width: board.width, height: board.height)
             VStack(spacing: 10) {
                 Spacer(minLength: 0)
                 controls
                 PlayerBadge(model: model, side: GameModel.player, stacked: true)
             }
-            .frame(maxWidth: 180 * k)
+            .frame(width: side)
         }
         .padding(.vertical, 4)
+        .padding(.horizontal, 8)
     }
 
     // MARK: Pieces
