@@ -4,7 +4,10 @@ import SwiftUI
 /// The board with everything on it, and the taps and drags that move checkers.
 struct BoardView: View {
     let model: GameModel
+    /// Put Undo, Done and Double on the board, for layouts with no row of buttons under it.
+    var actionsOnBoard = false
     @Environment(AppSettings.self) private var settings
+    @Environment(\.chromeScale) private var k
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var dragging = false
     /// True once a slide has turned out not to start on a movable checker, so it is not tested again.
@@ -23,6 +26,7 @@ struct BoardView: View {
                 dice(layout, theme)
                 rollPrompt(layout, theme)
                 accessibilityTargets(layout)
+                if actionsOnBoard { actions(layout, theme) }
             }
             .contentShape(.rect)
             .gesture(moveGesture(layout))
@@ -120,6 +124,35 @@ struct BoardView: View {
             .zIndex(130)
             .transition(.scale.combined(with: .opacity))
         }
+    }
+
+    /// Undo and Done while the player moves, Double before the roll: in the half of the board the dice leave free.
+    private func actions(_ layout: BoardLayout, _ theme: BoardTheme) -> some View {
+        let field = layout.actionField(side: GameModel.player)
+        return HStack(spacing: 8) {
+            if model.playerOnRoll {
+                if model.canDouble { Button("Double", systemImage: "arrow.up.right.square", action: model.double) }
+            } else if model.turn != nil {
+                Button("Undo", systemImage: "arrow.uturn.backward", action: model.undo)
+                    .labelStyle(.iconOnly)
+                    .disabled(!model.canUndo)
+                    .keyboardShortcut("z", modifiers: .command)
+                // Apart, at either end of the half board, so a thumb aiming for one does not land on the other.
+                Spacer(minLength: 8)
+                // Words only: with its symbol the button would fill what a phone's half board has left.
+                Button("Done", action: model.finishTurn)
+                    .disabled(!model.canFinish)
+                    .environment(\.isProminent, model.canFinish)
+                    .keyboardShortcut(.space, modifiers: [])
+                    // Before the gap between them: the label is shortened only when the half board is too narrow.
+                    .layoutPriority(1)
+            }
+        }
+        .buttonStyle(BoardButtonStyle(accent: theme.accent, height: min(max(layout.midStrip - 6, 34), 46 * k)))
+        .frame(width: field.width - layout.point * 0.4)
+        .position(x: field.midX, y: field.midY)
+        .zIndex(130)
+        .animation(.smooth(duration: 0.2), value: model.playerOnRoll)
     }
 
     private func cube(_ layout: BoardLayout) -> some View {

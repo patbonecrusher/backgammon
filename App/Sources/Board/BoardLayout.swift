@@ -111,6 +111,12 @@ struct BoardLayout {
         return CGPoint(x: field.midX + (CGFloat(index) - CGFloat(count - 1) / 2) * spacing, y: size.height / 2)
     }
 
+    /// The half of the board a side's dice are not in, where the buttons for its turn go when they lie on the board.
+    func actionField(side: Side) -> CGRect { fields[(side == .white) != mirrored ? 0 : 1] }
+
+    /// The height of the strip between the tips of the points.
+    var midStrip: CGFloat { size.height - 2 * frame - 2 * pointLength }
+
     var cubeSize: CGFloat { point * 0.98 }
 
     /// The cube sits beside the tray until someone owns it, then at that side's end of the bar.

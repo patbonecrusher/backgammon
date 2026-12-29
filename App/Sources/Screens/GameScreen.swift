@@ -20,10 +20,10 @@ struct GameScreen: View {
                 if let halves = proxy.foldHalves() {
                     foldedLayout(boardArea: halves.main, panelArea: halves.side)
                 } else {
-                    switch arrangement(for: proxy.size, k) {
+                    switch arrangement(for: proxy.size, insets: proxy.safeAreaInsets, k) {
                     case .stacked(let board): stackedLayout(board, k)
                     case .compact(let board): compactLayout(board, k)
-                    case .beside(let board): besideLayout(board, k, in: proxy.size)
+                    case .beside(let board): besideLayout(board, k, in: proxy.size, insets: proxy.safeAreaInsets)
                     }
                     overlays
                 }
@@ -62,12 +62,13 @@ struct GameScreen: View {
         /// The same, squeezed into one row above and one below. For screens that are wide but short,
         /// such as the outer display of a folding iPhone.
         case compact(CGSize)
-        /// Names, scores and buttons in columns either side of the board. For wide screens.
+        /// Names and scores in a column left of the board, menu and hint in a strip right of it, and the turn's
+        /// buttons on the board itself. For wide screens.
         case beside(CGSize)
     }
 
     /// Picks the arrangement that gives the largest checkers in the space available, whatever the device or rotation.
-    private func arrangement(for size: CGSize, _ k: CGFloat) -> Arrangement {
+    private func arrangement(for size: CGSize, insets: EdgeInsets, _ k: CGFloat) -> Arrangement {
         func checker(_ board: CGSize) -> CGFloat { BoardLayout(size: board, mirrored: false).checker }
         func boardBetweenRows(taking rows: CGFloat) -> CGSize {
             let height = max(size.height - rows, 120)
@@ -76,9 +77,13 @@ struct GameScreen: View {
             return CGSize(width: width, height: min(width * 1.14, height))
         }
         let stacked = boardBetweenRows(taking: 256 * k), compact = boardBetweenRows(taking: 166 * k)
-        let besideWidth = max(min((size.height - 8) * 1.3, size.width - 250 * k - 16), 120)
+        // Beside the board the screen is used out to its trailing and bottom edges: see `besideLayout`.
+        let besideHeight = size.height + insets.bottom - 24
+        let besideRoom = Self.besideWidth(size, insets) - (Self.badgeColumn + Self.iconStrip) * k - 38 - Self.besideLeading(insets)
+        // A phone is much wider than a board, so there the board stretches a little to take up the width.
+        let besideWidth = max(min(besideHeight * 1.5, besideRoom), 120)
         // On an iPad the width runs out first, so the board grows taller, up to square, to use the height.
-        let beside = CGSize(width: besideWidth, height: k > 1 ? min(size.height - 8, besideWidth) : besideWidth / 1.3)
+        let beside = CGSize(width: besideWidth, height: min(besideHeight, k > 1 ? besideWidth : besideWidth / 1.3))
 
         var best = checker(stacked) >= checker(compact) * 0.97 ? Arrangement.stacked(stacked) : .compact(compact)
         if checker(beside) > max(checker(stacked), checker(compact)) * 1.03 { best = .beside(beside) }
@@ -162,28 +167,58 @@ struct GameScreen: View {
         .padding(.bottom, 4)
     }
 
-    private func besideLayout(_ board: CGSize, _ k: CGFloat, in size: CGSize) -> some View {
-        // Each side gets half of what the board leaves. Left to themselves the columns do not share: the one with
-        // a spacer in it takes all it is allowed and pushes the buttons off the edge of an iPad.
-        let side = max(min((size.width - board.width - 40) / 2, 180 * k), 60)
+    /// Width of the column of names and scores beside a landscape board, before `ChromeScale`.
+    private static let badgeColumn: CGFloat = 160
+    /// Width of the strip that holds the menu and hint buttons on the other side.
+    private static let iconStrip: CGFloat = 44
+
+    /// True where the leading edge has a band kept clear for the sensor housing: an iPhone on its side.
+    private static func reclaimsLeading(_ insets: EdgeInsets) -> Bool { insets.leading > 30 }
+    /// The width the landscape layout has, which runs past the safe area on the trailing side and into such a band.
+    private static func besideWidth(_ size: CGSize, _ insets: EdgeInsets) -> CGFloat {
+        size.width + insets.trailing + (reclaimsLeading(insets) ? insets.leading : 0)
+    }
+    /// Margin at the leading edge: enough in the band to keep a badge's corners inside the screen's rounded ones.
+    private static func besideLeading(_ insets: EdgeInsets) -> CGFloat { reclaimsLeading(insets) ? 24 : 12 }
+
+    /// The two side strips have fixed widths and the board takes the rest, so nothing beside it can be squeezed
+    /// off the screen. The turn's buttons lie on the board, which leaves the strips to badges and icons.
+    ///
+    /// On an iPhone the column of badges runs into the band beside the Dynamic Island, which would otherwise be an
+    /// empty gap. The badges lie above and below the island; what is level with it keeps clear.
+    private func besideLayout(_ board: CGSize, _ k: CGFloat, in size: CGSize, insets: EdgeInsets) -> some View {
+        let leading = Self.besideLeading(insets)
+        // The column takes what the board leaves, within reason, so the screen is filled from edge to edge.
+        let spare = Self.besideWidth(size, insets) - board.width - Self.iconStrip * k - 38 - leading
+        let column = min(max(spare, Self.badgeColumn * k), 240 * k)
+        let island = Self.reclaimsLeading(insets) ? max(insets.leading - leading, 0) : 0
         return HStack(spacing: 12) {
             VStack(spacing: 10) {
-                HStack { menu; Spacer(); hintButton }
                 PlayerBadge(model: model, side: GameModel.computer, stacked: true)
                 Spacer(minLength: 0)
-                matchLabel
-            }
-            .frame(width: side)
-            BoardView(model: model).frame(width: board.width, height: board.height)
-            VStack(spacing: 10) {
+                Group {
+                    matchLabel
+                    if showsThinking { thinkingLabel.multilineTextAlignment(.center) }
+                }
+                .padding(.leading, island)
                 Spacer(minLength: 0)
-                controls
                 PlayerBadge(model: model, side: GameModel.player, stacked: true)
             }
-            .frame(width: side)
+            .frame(width: column)
+            BoardView(model: model, actionsOnBoard: true).frame(width: board.width, height: board.height)
+            VStack(spacing: 8) {
+                menu
+                hintButton
+                Spacer(minLength: 0)
+            }
+            .frame(width: Self.iconStrip * k)
         }
-        .padding(.vertical, 4)
-        .padding(.horizontal, 8)
+        .padding(.leading, leading)
+        .padding(.trailing, 14)
+        // The same margin above and below, and the menu and hint in the band beside the screen's rounded corners,
+        // which would otherwise be left empty.
+        .padding(.vertical, 12)
+        .ignoresSafeArea(.container, edges: Self.reclaimsLeading(insets) ? [.bottom, .horizontal] : [.bottom, .trailing])
     }
 
     // MARK: Pieces
@@ -250,8 +285,14 @@ struct GameScreen: View {
             Button("Undo", systemImage: "arrow.uturn.backward", action: model.undo).disabled(!model.canUndo).keyboardShortcut("z", modifiers: .command)
             Button("Done", systemImage: "checkmark", action: model.finishTurn).disabled(!model.canFinish).environment(\.isProminent, model.canFinish).keyboardShortcut(.space, modifiers: [])
         } else if model.computerThinking {
-            Label("Computer is playing", systemImage: "ellipsis").font(.subheadline).foregroundStyle(.secondary).symbolEffect(.variableColor)
+            thinkingLabel
         }
+    }
+
+    private var showsThinking: Bool { !model.playerOnRoll && model.turn == nil && model.computerThinking }
+
+    private var thinkingLabel: some View {
+        Label("Computer is playing", systemImage: "ellipsis").font(.subheadline).foregroundStyle(.secondary).symbolEffect(.variableColor)
     }
 
     @ViewBuilder

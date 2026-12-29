@@ -12,6 +12,8 @@ struct PlayerBadge: View {
     @Environment(\.chromeScale) private var k
 
     private var isPlayer: Bool { side == GameModel.player }
+    /// The height of the line that names the computer's level.
+    @ScaledMetric(relativeTo: .caption2) private var levelLine: CGFloat = 13
     private var isActive: Bool {
         switch model.match.phase {
         case .rollOrDouble(let mover), .moving(let mover, _, _): mover == side
@@ -27,7 +29,9 @@ struct PlayerBadge: View {
                 CheckerView(colors: isPlayer != settings.playDark ? settings.theme.light : settings.theme.dark, size: CGSize(width: 22 * k, height: 22 * k))
                 VStack(alignment: .leading, spacing: 0) {
                     Text(isPlayer ? "You" : "Computer").font(.subheadline.weight(.semibold)).lineLimit(1).fixedSize()
-                    if !isPlayer { Text(model.level.localizedName).font(.caption2).foregroundStyle(.secondary).lineLimit(1).fixedSize() }
+                    if !isPlayer {
+                        Text(model.level.localizedName).font(.caption2).foregroundStyle(.secondary).lineLimit(1).fixedSize()
+                    }
                 }
             }
             if !stacked { Spacer(minLength: 0) }
@@ -47,6 +51,10 @@ struct PlayerBadge: View {
         }
         .padding(.horizontal, (stacked ? 8 : 12) * k)
         .padding(.vertical, 7 * k)
+        // In a column, both badges are as wide as the column, and as tall as each other: the player's has no
+        // second line under the name, so it is given the height of one.
+        .padding(.vertical, stacked && isPlayer ? levelLine / 2 : 0)
+        .frame(maxWidth: stacked ? .infinity : nil)
         .background(.white.opacity(isActive ? 0.13 : 0.05), in: .rect(cornerRadius: 14))
         .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(settings.theme.accent.opacity(isActive ? 0.9 : 0), lineWidth: 1.5) }
         .animation(.smooth(duration: 0.25), value: isActive)

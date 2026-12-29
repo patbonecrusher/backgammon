@@ -15,6 +15,7 @@ Reads the bundle id from App/project.yml (or ASC_BUNDLE_ID) and the listing text
     Tools/asc.py review-info            copy contact info into App Review details
     Tools/asc.py version 1.1            start a new version, for an update to an app already on sale
     Tools/asc.py submit                 create the review submission and submit it
+    Tools/asc.py withdraw               take the version waiting for review out of the queue
     Tools/asc.py testflight EMAIL [NAME] [BUILD]   invite an outside tester to a build (latest if omitted)
     Tools/asc.py all                    metadata + screenshots + build + price + review-info (no submit)
 
@@ -424,6 +425,18 @@ def cmd_submit(asc):
     print(f"✓ submitted {v['attributes']['versionString']} for review")
 
 
+def cmd_withdraw(asc):
+    """Takes the version that is waiting for review out of the queue, so it can be changed and sent again."""
+    app = find_app(asc)
+    waiting = asc.get("/reviewSubmissions", **{"filter[app]": app["id"], "filter[state]": "WAITING_FOR_REVIEW"})["data"]
+    if not waiting:
+        print("nothing is waiting for review")
+        return
+    for sub in waiting:
+        asc.patch(f"/reviewSubmissions/{sub['id']}", "reviewSubmissions", sub["id"], {"canceled": True})
+    print("✓ withdrawn from review")
+
+
 def cmd_version(asc, version=None):
     """Starts a new App Store version, for an update to an app that is already on sale."""
     if not version:
@@ -506,6 +519,8 @@ def main():
         cmd_review_info(asc)
     elif cmd == "submit":
         cmd_submit(asc)
+    elif cmd == "withdraw":
+        cmd_withdraw(asc)
     elif cmd == "version":
         cmd_version(asc, *rest)
     elif cmd == "testflight":
